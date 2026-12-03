@@ -28,6 +28,12 @@ tailwind.config = { theme: { extend: {
   .cat-card:hover img { transform: scale(1.06); }
   .field { width:100%; border:1px solid #dcd7cd; border-radius:8px; background:#fbfaf7; padding:12px 14px; font-size:14px; outline:none; transition:border-color .2s, box-shadow .2s; }
   .field:focus { border-color:#2f6e4c; box-shadow:0 0 0 3px rgba(47,110,76,.15); }
+  /* макет рассчитан на ~1280px: на широких экранах масштабируем всю страницу пропорционально */
+  @media (min-width: 1440px) { body { zoom: 1.125; } }
+  @media (min-width: 1600px) { body { zoom: 1.25; } }
+  @media (min-width: 1800px) { body { zoom: 1.4; } }
+  @media (min-width: 2200px) { body { zoom: 1.7; } }
+  @media (min-width: 2800px) { body { zoom: 2.1; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none!important; animation:none!important; } }
 </style>
 </head>
