@@ -1,0 +1,12 @@
+
+# secrets — never commit
+password.md
+
+# firecrawl local cache
+.firecrawl/
+
+# рабочие файлы
+_src/
+.playwright-mcp/
+.impeccable/
+.DS_Store

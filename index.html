@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КазХлопТорг — текстиль для дома и бизнеса в Казахстане</title>
+<meta name="description" content="ТОО «КазХлопТорг»: производство и поставка постельного белья, полотенец, одеял, пледов и матрасов. Алматы, доставка по Казахстану.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] },
+  colors: {
+    ink: '#1c241f',
+    pine: { DEFAULT: '#1d3a2d', 700: '#173126', 900: '#14231b' },
+    leaf: '#2f6e4c',
+    sand: { DEFAULT: '#f4f1eb', 200: '#ebe6dd' },
+  },
+}}};
+</script>
+<style>
+  body { -webkit-font-smoothing: antialiased; }
+  .link-arrow svg { transition: transform .2s; }
+  .link-arrow:hover svg { transform: translateX(3px); }
+  .cat-card img { transition: transform .5s ease; }
+  .cat-card:hover img { transform: scale(1.06); }
+  .field { width:100%; border:1px solid #dcd7cd; border-radius:8px; background:#fbfaf7; padding:12px 14px; font-size:14px; outline:none; transition:border-color .2s, box-shadow .2s; }
+  .field:focus { border-color:#2f6e4c; box-shadow:0 0 0 3px rgba(47,110,76,.15); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none!important; animation:none!important; } }
+</style>
+</head>
+<body class="font-sans text-ink bg-sand">
+
+<!-- HERO -->
+<section class="relative overflow-hidden bg-[#1f2722] text-white">
+  <img src="img/hero.webp" alt="Кровать с белым постельным бельём и зелёным пледом" class="absolute inset-y-0 right-0 h-full w-full md:w-[62%] object-cover object-left" fetchpriority="high">
+  <div class="absolute inset-0 bg-[linear-gradient(90deg,#1f2722_0%,#1f2722_38%,rgba(31,39,34,.7)_46%,rgba(31,39,34,0)_62%)]"></div>
+  <div class="absolute inset-0 bg-[#1f2722]/70 md:hidden"></div>
+  <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/45 to-transparent"></div>
+  <!-- размытый лист на переднем плане, как в макете -->
+  <div class="pointer-events-none absolute -left-24 bottom-[-120px] h-[360px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(46,92,52,.55),rgba(46,92,52,0))] blur-2xl"></div>
+
+  <header class="relative z-10">
+    <div class="mx-auto flex max-w-[1200px] items-center gap-8 px-6 py-6 lg:px-16">
+      <a href="#" class="flex items-center gap-2.5 shrink-0" aria-label="КазХлопТорг — на главную">
+        <img src="img/logo-mark.png" alt="" class="h-10 w-auto">
+        <span class="leading-none">
+          <span class="block text-[19px] font-bold tracking-tight">КазХлопТорг</span>
+          <span class="mt-1 block text-[9px] text-white/75">Текстиль. Комфорт. Качество</span>
+        </span>
+      </a>
+      <nav class="ml-6 hidden lg:flex items-center gap-6 text-[13px] font-semibold">
+        <a href="#about" class="hover:text-white/70 transition-colors">О компании</a>
+        <a href="#catalog" class="hover:text-white/70 transition-colors">Продукция</a>
+        <a href="#about" class="hover:text-white/70 transition-colors">Производство</a>
+        <a href="#advantages" class="hover:text-white/70 transition-colors">Партнёрам</a>
+        <a href="#contacts" class="hover:text-white/70 transition-colors">Контакты</a>
+      </nav>
+      <a href="tel:+77273528456" class="ml-auto hidden md:flex items-center gap-2 text-[13px] font-semibold hover:text-white/75 transition-colors">
+        <i data-lucide="phone" class="h-4 w-4"></i>+7 (727) 352-84-56
+      </a>
+      <a href="#contacts" class="ml-auto md:ml-4 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[12px] font-bold text-ink hover:bg-sand transition-colors">Обратный звонок</a>
+    </div>
+  </header>
+
+  <div class="relative z-10 mx-auto max-w-[1200px] px-6 pb-14 pt-10 lg:px-16 lg:pb-12 lg:pt-14">
+    <h1 class="max-w-[440px] text-[34px] font-bold leading-[1.12] tracking-tight sm:text-[44px]">КазХлопТорг — текстиль, который создаёт комфорт</h1>
+    <p class="mt-7 max-w-[380px] text-[15px] leading-relaxed text-white/90">Производитель и поставщик высококачественной текстильной продукции в Казахстане</p>
+    <a href="#catalog" class="link-arrow mt-8 inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 text-[13px] font-bold hover:bg-[#357d57] transition-colors">
+      Ознакомиться с каталогом <i data-lucide="arrow-right" class="h-4 w-4"></i>
+    </a>
+    <a href="#catalog" class="mt-12 flex items-center gap-4 text-[12px] text-white/85 hover:text-white transition-colors">
+      <i data-lucide="mouse" class="h-7 w-7 stroke-[1.4]"></i>Листайте вниз
+    </a>
+  </div>
+</section>
+
+<!-- ПРОДУКЦИЯ -->
+<section id="catalog" class="bg-sand">
+  <div class="mx-auto grid max-w-[1200px] gap-8 px-6 py-8 lg:grid-cols-[300px_1fr] lg:gap-10 lg:px-12">
+    <div class="pt-2">
+      <p class="flex items-center gap-3 text-[12px] font-semibold text-leaf"><span class="h-px w-7 bg-leaf"></span>Наша продукция</p>
+      <h2 class="mt-4 text-[26px] font-bold leading-[1.18] tracking-tight">Широкий ассортимент для дома и бизнеса</h2>
+      <p class="mt-4 text-[13px] leading-relaxed text-ink/80">От постельного белья до гостиничного текстиля — всё, что нужно для уюта и комфорта.</p>
+      <a href="https://www.hloptorg.kz/shop/" class="link-arrow mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-pine hover:text-leaf transition-colors">Перейти в каталог <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+    </div>
+    <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+      <a href="#" class="cat-card group relative block aspect-[3/4] overflow-hidden rounded-xl">
+        <img src="img/cat-bedding.webp" alt="Постельное бельё" class="h-full w-full object-cover" loading="lazy">
+        <span class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></span>
+        <span class="absolute inset-x-3 bottom-3 text-white"><i data-lucide="bed-double" class="mb-1.5 h-5 w-5 stroke-[1.5]"></i><span class="block text-[13px] font-semibold leading-tight">Постельное<br>бельё</span></span>
+      </a>
+      <a href="#" class="cat-card group relative block aspect-[3/4] overflow-hidden rounded-xl">
+        <img src="img/cat-towels.webp" alt="Полотенца" class="h-full w-full object-cover" loading="lazy">
+        <span class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></span>
+        <span class="absolute inset-x-3 bottom-3 text-white"><i data-lucide="layers" class="mb-1.5 h-5 w-5 stroke-[1.5]"></i><span class="block text-[13px] font-semibold leading-tight">Полотенца</span></span>
+      </a>
+      <a href="#" class="cat-card group relative block aspect-[3/4] overflow-hidden rounded-xl">
+        <img src="img/cat-blankets.webp" alt="Пледы и одеяла" class="h-full w-full object-cover" loading="lazy">
+        <span class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></span>
+        <span class="absolute inset-x-3 bottom-3 text-white"><i data-lucide="wind" class="mb-1.5 h-5 w-5 stroke-[1.5]"></i><span class="block text-[13px] font-semibold leading-tight">Пледы<br>и одеяла</span></span>
+      </a>
+      <a href="#" class="cat-card group relative block aspect-[3/4] overflow-hidden rounded-xl">
+        <img src="img/cat-mattress.webp" alt="Матрасы" class="h-full w-full object-cover" loading="lazy">
+        <span class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></span>
+        <span class="absolute inset-x-3 bottom-3 text-white"><i data-lucide="rectangle-horizontal" class="mb-1.5 h-5 w-5 stroke-[1.5]"></i><span class="block text-[13px] font-semibold leading-tight">Матрасы</span></span>
+      </a>
+      <a href="#" class="cat-card group relative block aspect-[3/4] overflow-hidden rounded-xl">
+        <img src="img/cat-robe.webp" alt="Халаты" class="h-full w-full object-cover" loading="lazy">
+        <span class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></span>
+        <span class="absolute inset-x-3 bottom-3 text-white"><i data-lucide="shirt" class="mb-1.5 h-5 w-5 stroke-[1.5]"></i><span class="block text-[13px] font-semibold leading-tight">Халаты</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- О КОМПАНИИ -->
+<section id="about" class="bg-sand-200/60">
+  <div class="grid lg:grid-cols-[51.5%_1fr]">
+    <div class="relative min-h-[260px]">
+      <img src="img/factory.webp" alt="Цех КазХлопТорг" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+      <button type="button" aria-label="Смотреть видео о производстве" class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-pine shadow-lg hover:bg-white hover:scale-105 transition">
+        <i data-lucide="play" class="ml-0.5 h-5 w-5"></i>
+      </button>
+    </div>
+    <div class="grid gap-8 px-6 py-10 sm:grid-cols-[1fr_170px] lg:px-8 lg:py-6 lg:pl-8 lg:pr-12">
+      <div class="self-center">
+        <p class="text-[12px] font-semibold text-leaf">О компании</p>
+        <h2 class="mt-3 max-w-[280px] text-[24px] font-bold leading-[1.2] tracking-tight">Собственное производство полного цикла</h2>
+        <p class="mt-4 max-w-[260px] text-[13px] leading-relaxed text-ink/80">Современные технологии, контроль качества и многолетний опыт.</p>
+        <a href="#advantages" class="link-arrow mt-6 inline-flex items-center gap-2 rounded-full bg-pine-700 px-5 py-3 text-[12px] font-bold text-white hover:bg-leaf transition-colors">Узнать больше <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      </div>
+      <ul class="flex flex-col justify-center gap-5 text-[13px] leading-snug">
+        <li class="flex items-center gap-4"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 text-leaf"><i data-lucide="user-check" class="h-5 w-5 stroke-[1.5]"></i></span>Высокое<br>качество</li>
+        <li class="flex items-center gap-4"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 text-leaf"><i data-lucide="shield-check" class="h-5 w-5 stroke-[1.5]"></i></span>Собственное<br>производство</li>
+        <li class="flex items-center gap-4"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 text-leaf"><i data-lucide="handshake" class="h-5 w-5 stroke-[1.5]"></i></span>Надёжный<br>партнёр</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ПРЕИМУЩЕСТВА -->
+<section id="advantages" class="relative overflow-hidden bg-sand">
+  <img src="img/cotton.webp" alt="" aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 hidden h-full w-[300px] object-cover object-left md:block [mask-image:linear-gradient(90deg,transparent,#000_30%)]">
+  <div class="relative mx-auto grid max-w-[1200px] gap-10 px-6 py-10 lg:grid-cols-[300px_1fr] lg:px-12">
+    <div>
+      <h2 class="text-[24px] font-bold leading-[1.18] tracking-tight">Наши<br>преимущества</h2>
+      <p class="mt-3 text-[15px] leading-snug text-ink/85">Почему выбирают<br>КазХлопТорг?</p>
+      <a href="#about" class="link-arrow mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-pine hover:text-leaf transition-colors">Подробнее <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+    </div>
+    <ul class="grid grid-cols-2 gap-8 self-center text-center text-[13px] leading-snug sm:grid-cols-4 lg:max-w-[520px]">
+      <li><i data-lucide="gem" class="mx-auto mb-3 h-8 w-8 stroke-[1.4] text-leaf"></i>Премиальное<br>качество</li>
+      <li><i data-lucide="shield-check" class="mx-auto mb-3 h-8 w-8 stroke-[1.4] text-leaf"></i>Строгий<br>контроль</li>
+      <li><i data-lucide="factory" class="mx-auto mb-3 h-8 w-8 stroke-[1.4] text-leaf"></i>Современное<br>производство</li>
+      <li><i data-lucide="handshake" class="mx-auto mb-3 h-8 w-8 stroke-[1.4] text-leaf"></i>Выгодные<br>условия</li>
+    </ul>
+  </div>
+</section>
+
+<!-- БАННЕР -->
+<section class="relative overflow-hidden bg-pine-700 text-white">
+  <div class="grid lg:grid-cols-[52%_1fr]">
+    <div class="relative min-h-[240px]">
+      <img src="img/towels-wide.webp" alt="Стопка белых махровых полотенец и хлопок" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+      <div class="absolute inset-y-0 right-0 hidden w-24 bg-gradient-to-r from-transparent to-pine-700 lg:block"></div>
+    </div>
+    <div class="relative px-6 py-12 lg:px-6 lg:py-10">
+      <!-- тонкие декоративные дуги, как в макете -->
+      <span class="pointer-events-none absolute -right-40 top-6 h-[340px] w-[620px] rounded-[50%] border border-white/10 rotate-[-12deg]"></span>
+      <span class="pointer-events-none absolute -right-52 top-16 h-[340px] w-[620px] rounded-[50%] border border-white/[.07] rotate-[-12deg]"></span>
+      <h2 class="relative max-w-[280px] text-[26px] font-bold leading-[1.2] tracking-tight">Комфорт в каждой детали</h2>
+      <p class="relative mt-4 max-w-[240px] text-[13px] leading-relaxed text-white/90">Качественный текстиль для вашего дома, бизнеса и гостей</p>
+      <a href="https://www.hloptorg.kz/shop/" class="link-arrow relative mt-7 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[12px] font-bold text-ink hover:bg-sand transition-colors">Перейти к покупкам <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="contacts" class="relative overflow-hidden bg-sand">
+  <img src="img/city.webp" alt="" aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 hidden h-full w-[250px] object-cover object-left lg:block [mask-image:linear-gradient(90deg,#000_70%,transparent)]">
+  <div class="relative mx-auto grid max-w-[1200px] gap-8 px-6 py-10 lg:grid-cols-[1fr_430px] lg:pl-[280px] lg:pr-12">
+    <div>
+      <h2 class="text-[24px] font-bold tracking-tight">Остались вопросы?</h2>
+      <p class="mt-3 max-w-[220px] text-[13px] leading-snug text-ink/85">Наши специалисты с радостью проконсультируют вас</p>
+      <ul class="mt-5 space-y-3 text-[13px] font-medium">
+        <li><a href="tel:+77273528456" class="inline-flex items-center gap-3 hover:text-leaf transition-colors"><i data-lucide="phone" class="h-4 w-4 text-leaf"></i>+7 (727) 352-84-56</a></li>
+        <li><a href="mailto:kazhloptorg@mail.ru" class="inline-flex items-center gap-3 hover:text-leaf transition-colors"><i data-lucide="mail" class="h-4 w-4 text-leaf"></i>kazhloptorg@mail.ru</a></li>
+      </ul>
+    </div>
+    <form class="rounded-2xl bg-white p-4 shadow-[0_10px_40px_-12px_rgba(28,36,31,.18)]" onsubmit="event.preventDefault(); this.querySelector('[data-ok]').hidden=false;">
+      <div class="grid gap-2.5 sm:grid-cols-2">
+        <label class="sr-only" for="f-name">Ваше имя</label>
+        <input id="f-name" name="name" class="field" placeholder="Ваше имя" autocomplete="name" required>
+        <label class="sr-only" for="f-phone">Телефон</label>
+        <input id="f-phone" name="phone" type="tel" class="field" placeholder="Телефон" autocomplete="tel" required>
+      </div>
+      <label class="sr-only" for="f-msg">Сообщение</label>
+      <textarea id="f-msg" name="message" rows="3" class="field mt-2.5 resize-none" placeholder="Сообщение"></textarea>
+      <button class="link-arrow mt-2.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-pine-700 py-3 text-[13px] font-bold text-white hover:bg-leaf transition-colors">Отправить заявку <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+      <p data-ok hidden class="mt-2 text-center text-[12px] text-leaf">Спасибо! Мы перезвоним вам в рабочее время.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ФУТЕР -->
+<footer class="bg-pine-900 text-white">
+  <div class="mx-auto max-w-[1200px] px-6 lg:px-10">
+    <div class="flex flex-wrap items-center gap-x-10 gap-y-6 py-7 xl:flex-nowrap">
+      <a href="#" class="flex items-center gap-2.5" aria-label="КазХлопТорг — на главную">
+        <img src="img/logo-mark.png" alt="" class="h-10 w-auto">
+        <span class="leading-none"><span class="block text-[19px] font-bold tracking-tight">КазХлопТорг</span><span class="mt-1 block text-[9px] text-white/70">Текстиль. Комфорт. Качество</span></span>
+      </a>
+      <nav class="flex flex-wrap gap-6 text-[12px] font-semibold xl:ml-8">
+        <a href="#about" class="hover:text-white/70 transition-colors">О компании</a>
+        <a href="#catalog" class="hover:text-white/70 transition-colors">Продукция</a>
+        <a href="#about" class="hover:text-white/70 transition-colors">Производство</a>
+        <a href="#advantages" class="hover:text-white/70 transition-colors">Партнёрам</a>
+        <a href="#contacts" class="hover:text-white/70 transition-colors">Контакты</a>
+      </nav>
+      <div class="flex gap-2.5 xl:ml-auto">
+        <a href="#" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors"><img src="https://cdn.simpleicons.org/instagram/ffffff" alt="" class="h-4 w-4"></a>
+        <a href="#" aria-label="Telegram" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors"><img src="https://cdn.simpleicons.org/telegram/ffffff" alt="" class="h-4 w-4"></a>
+        <a href="#" aria-label="YouTube" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="" class="h-4 w-4"></a>
+      </div>
+      <div class="text-[12px] xl:ml-6 xl:text-right xl:whitespace-nowrap">
+        <a href="tel:+77273528456" class="inline-flex items-center gap-2 font-semibold hover:text-white/75 transition-colors"><i data-lucide="phone" class="h-4 w-4"></i>+7 (727) 352-84-56</a>
+        <p class="mt-1.5 text-[11px] text-white/75">г. Алматы, мкр. Сайран, д. 14, офис 203</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-x-24 gap-y-2 border-t border-white/10 py-5 text-[11px] text-white/60">
+      <span>© 2026 КазХлопТорг. Все права защищены.</span>
+      <span><a href="#" class="hover:text-white transition-colors">Политика конфиденциальности</a><span class="mx-3 text-white/30">|</span><a href="https://www.hloptorg.kz/dostavka-i-oplata/" class="hover:text-white transition-colors">Доставка и оплата</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
