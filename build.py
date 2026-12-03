@@ -189,7 +189,7 @@ def catalog_page(root, cat=None):
         <label><span class="sr-only">Сортировка</span>
           <select data-sort class="field cursor-pointer sm:w-56"><option value="order">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select></label>
       </div>
-      <div data-grid class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-3 lg:gap-4">
+      <div data-grid class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4 min-[1600px]:grid-cols-4">
 {grid}
       </div>
       <p data-empty hidden class="rounded-2xl bg-white p-10 text-center text-[14px] text-ink/60">Ничего не нашлось. Попробуйте другой запрос или позвоните: <a href="tel:{PHONE_T}" class="font-semibold text-leaf">{PHONE}</a></p>
