@@ -359,7 +359,7 @@ O_KOMPANII = f"""
       {stat('РК', 'доставка по всему Казахстану')}
     </div>
   </div>
-  {banner('cotton.webp', 'Хлопок')}
+  {banner('cotton.webp?v=5', 'Хлопок')}
   <h2 class="mt-12 text-[22px] font-bold tracking-tight">Что производим</h2>
   <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
     {tile('bed-double', 'Для гостиниц', 'Постельное бельё, наматрасники, махровые изделия, одеяла, подушки, покрывала.')}
@@ -370,7 +370,7 @@ O_KOMPANII = f"""
   {cta('Подберём текстиль под ваш объект')}"""
 
 PROIZVODSTVO = f"""
-  {banner('factory.webp', 'Цех КазХлопТорг')}
+  {banner('factory.webp?v=5', 'Цех КазХлопТорг')}
   <div class="mt-10 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
     <div class="space-y-4 text-[15px] leading-relaxed text-ink/85">
       <p>Цех находится в Алматы, площадь 600 м². Здесь шьём гостиничный и домашний текстиль, спецодежду и медицинскую униформу, делаем технические ткани, шпагаты и нити, хлопковую вату.</p>
@@ -386,7 +386,7 @@ PROIZVODSTVO = f"""
 
 PARTNERAM = f"""
   <p class="mt-4 max-w-[720px] text-[15px] leading-relaxed text-ink/85">Обеспечиваем текстилем гостиницы, санатории, медучреждения, детские сады, пансионаты, рестораны и спа. Берём заявки на любой объём и отправляем в регионы.</p>
-  {banner('towels-wide.webp', 'Махровые полотенца')}
+  {banner('towels-wide.webp?v=6', 'Махровые полотенца')}
   <h2 class="mt-12 text-[22px] font-bold tracking-tight">Условия для оптовых покупателей</h2>
   <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
     {tile('truck', 'Бесплатно по Алматы', 'Для оптовых заказов доставка по городу бесплатная: транспортной компанией или курьером.')}
