@@ -296,8 +296,8 @@ def info_page(slug, title, desc, body):
 </main>
 ''' + footer(root) + scripts(root)
 
-def tile(ic, t, s):
-    return f'<div class="reveal rounded-2xl bg-white p-6"><span class="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-leaf"><i data-lucide="{ic}" class="h-5 w-5 stroke-[1.5]"></i></span><h3 class="mt-4 text-[16px] font-bold">{t}</h3><p class="mt-2 text-[13px] leading-relaxed text-ink/75">{s}</p></div>'
+def tile(ic, t, s, h='h3'):
+    return f'<div class="reveal rounded-2xl bg-white p-6"><span class="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-leaf"><i data-lucide="{ic}" class="h-5 w-5 stroke-[1.5]"></i></span><{h} class="mt-4 text-[16px] font-bold">{t}</{h}><p class="mt-2 text-[13px] leading-relaxed text-ink/75">{s}</p></div>'
 
 DOSTAVKA = f'''
   <p class="mt-4 max-w-[640px] rounded-xl bg-leaf/10 px-5 py-4 text-[14px] font-semibold text-pine">Бесплатная доставка по Алматы (ТК и курьер) — для оптовых покупателей.</p>
@@ -320,10 +320,10 @@ DOSTAVKA = f'''
 KONTAKTY = f'''
   <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
     <div class="space-y-4">
-      {tile('map-pin', 'Адрес', ADDR + '<br>Самовывоз: Пн–Пт 9:00–18:00, Сб–Вс — выходной')}
-      {tile('phone', 'Телефоны', f'<a href="tel:{PHONE_T}" class="font-semibold hover:text-leaf">{PHONE}</a><br><a href="tel:+77712653338" class="font-semibold hover:text-leaf">{PHONE2}</a>')}
-      {tile('mail', 'Почта', f'<a href="mailto:{EMAIL}" class="font-semibold hover:text-leaf">{EMAIL}</a>')}
-      {tile('building-2', 'О компании', 'ТОО «КазХлопТорг», на рынке с мая 2013 года')}
+      {tile('map-pin', 'Адрес', ADDR + '<br>Самовывоз: Пн–Пт 9:00–18:00, Сб–Вс — выходной', 'h2')}
+      {tile('phone', 'Телефоны', f'<a href="tel:{PHONE_T}" class="font-semibold hover:text-leaf">{PHONE}</a><br><a href="tel:+77712653338" class="font-semibold hover:text-leaf">{PHONE2}</a>', 'h2')}
+      {tile('mail', 'Почта', f'<a href="mailto:{EMAIL}" class="font-semibold hover:text-leaf">{EMAIL}</a>', 'h2')}
+      {tile('building-2', 'О компании', 'ТОО «КазХлопТорг», на рынке с мая 2013 года', 'h2')}
     </div>
     <div class="reveal relative min-h-[420px] overflow-hidden rounded-2xl bg-white">
       <iframe title="КазХлопТорг на карте" src="https://yandex.ru/map-widget/v1/?text={quote('Алматы, микрорайон Сайран, 14')}&z=16" class="absolute inset-0 h-full w-full" loading="lazy"></iframe>
