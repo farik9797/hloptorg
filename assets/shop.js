@@ -1,0 +1,149 @@
+// Магазин КазХлопТорг: корзина (localStorage), фильтры каталога, страница корзины.
+(() => {
+  const ROOT = window.ROOT || './';
+  const P = window.PRODUCTS || {};            // id → [название, цена, фото, slug]
+  const KEY = 'kht-cart';
+  const fmt = n => n.toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
+
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const write = c => { localStorage.setItem(KEY, JSON.stringify(c)); badge(); };
+  const add = (id, q = 1) => { const c = read(); c[id] = Math.min(999, (c[id] || 0) + q); write(c); };
+  const setQty = (id, q) => { const c = read(); if (q > 0) c[id] = Math.min(999, q); else delete c[id]; write(c); };
+
+  function badge() {
+    const n = Object.values(read()).reduce((a, b) => a + b, 0);
+    document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = n; el.hidden = !n; });
+  }
+
+  let toastT;
+  function toast(msg) {
+    let t = document.getElementById('toast');
+    if (!t) {
+      t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status');
+      t.className = 'fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full bg-pine-900 px-5 py-3 text-[13px] font-semibold text-white shadow-xl transition-all duration-300 opacity-0 translate-y-3';
+      document.body.appendChild(t);
+    }
+    t.innerHTML = msg;
+    requestAnimationFrame(() => t.classList.remove('opacity-0', 'translate-y-3'));
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3'), 2400);
+  }
+
+  // «В корзину» на карточках и странице товара
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-add]'); if (!b) return;
+    e.preventDefault();
+    const qtyEl = document.querySelector('[data-qty]');
+    const q = b.hasAttribute('data-with-qty') && qtyEl ? Math.max(1, parseInt(qtyEl.value) || 1) : 1;
+    add(b.dataset.add, q);
+    toast(`Добавлено в корзину · <a href="${ROOT}cart/" class="underline underline-offset-2">Оформить</a>`);
+  });
+  // +/- количества на странице товара
+  document.addEventListener('click', e => {
+    const s = e.target.closest('[data-step]'), q = document.querySelector('[data-qty]');
+    if (!s || !q) return;  // на странице корзины свои кнопки +/-
+    q.value = Math.max(1, (parseInt(q.value) || 1) + +s.dataset.step);
+  });
+
+  // Каталог: поиск, сортировка, подкатегории
+  const grid = document.querySelector('[data-grid]');
+  if (grid) {
+    const cards = [...grid.children];
+    const search = document.querySelector('[data-search]');
+    const sort = document.querySelector('[data-sort]');
+    const count = document.querySelector('[data-count]');
+    const empty = document.querySelector('[data-empty]');
+    let chip = 'all';
+    const params = new URLSearchParams(location.search);
+    if (search && params.get('q')) search.value = params.get('q');
+
+    function apply() {
+      const q = (search?.value || '').trim().toLowerCase();
+      let shown = cards.filter(c => {
+        const okQ = !q || c.dataset.name.includes(q);
+        const okC = chip === 'all' || c.dataset.cats.split(' ').includes(chip);
+        c.hidden = !(okQ && okC);
+        return !c.hidden;
+      });
+      const m = sort?.value || 'order';
+      const by = { order: (a, b) => a.dataset.order - b.dataset.order,
+                   asc: (a, b) => a.dataset.price - b.dataset.price,
+                   desc: (a, b) => b.dataset.price - a.dataset.price,
+                   name: (a, b) => a.dataset.name.localeCompare(b.dataset.name, 'ru') }[m];
+      cards.slice().sort(by).forEach(c => grid.appendChild(c));
+      if (count) count.textContent = shown.length;
+      if (empty) empty.hidden = shown.length > 0;
+    }
+    search?.addEventListener('input', apply);
+    sort?.addEventListener('change', apply);
+    document.querySelectorAll('[data-chip]').forEach(b => b.addEventListener('click', () => {
+      chip = b.dataset.chip;
+      document.querySelectorAll('[data-chip]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      apply();
+    }));
+    apply();
+  }
+
+  // Страница корзины
+  const box = document.querySelector('[data-cart]');
+  function renderCart() {
+    const c = read();
+    const ids = Object.keys(c).filter(id => P[id]);
+    const total = ids.reduce((s, id) => s + P[id][1] * c[id], 0);
+    document.querySelector('[data-cart-empty]').hidden = ids.length > 0;
+    document.querySelector('[data-cart-full]').hidden = ids.length === 0;
+    box.innerHTML = ids.map(id => {
+      const [name, price, img, slug] = P[id];
+      return `<li class="flex gap-4 py-4">
+        <a href="${ROOT}product/${slug}/" class="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-white sm:h-24 sm:w-24"><img src="${ROOT}${img}" alt="" class="h-full w-full object-contain p-1.5"></a>
+        <div class="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+          <div class="min-w-0 flex-1"><a href="${ROOT}product/${slug}/" class="text-[14px] font-semibold leading-snug hover:text-leaf transition-colors">${name}</a>
+            <p class="mt-1 text-[13px] text-ink/60">${fmt(price)} / шт.</p></div>
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div class="flex items-center rounded-full border border-ink/15">
+              <button type="button" data-step="-1" data-id="${id}" class="h-9 w-9 cursor-pointer rounded-full hover:bg-sand-200" aria-label="Меньше">−</button>
+              <span class="w-8 text-center text-[14px] font-semibold">${c[id]}</span>
+              <button type="button" data-step="1" data-id="${id}" class="h-9 w-9 cursor-pointer rounded-full hover:bg-sand-200" aria-label="Больше">+</button>
+            </div>
+            <b class="ml-auto text-right text-[15px] sm:ml-0 sm:w-28">${fmt(price * c[id])}</b>
+            <button type="button" data-del="${id}" class="cursor-pointer text-ink/40 hover:text-red-700 transition-colors" aria-label="Удалить">✕</button>
+          </div>
+        </div></li>`;
+    }).join('');
+    document.querySelectorAll('[data-total]').forEach(el => el.textContent = fmt(total));
+  }
+  if (box) {
+    box.addEventListener('click', e => {
+      const s = e.target.closest('[data-step]'), d = e.target.closest('[data-del]');
+      if (s) setQty(s.dataset.id, (read()[s.dataset.id] || 0) + +s.dataset.step);
+      if (d) setQty(d.dataset.del, 0);
+      if (s || d) renderCart();
+    });
+    renderCart();
+    // shortcut: без бэкенда заявка уходит письмом через почтовый клиент; в WP заменить на WooCommerce checkout
+    document.querySelector('[data-order]')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(e.target), c = read();
+      const lines = Object.keys(c).filter(id => P[id]).map(id => `• ${P[id][0]} — ${c[id]} шт. × ${fmt(P[id][1])}`);
+      const total = Object.keys(c).filter(id => P[id]).reduce((s, id) => s + P[id][1] * c[id], 0);
+      const body = `Заявка с сайта\n\nИмя: ${f.get('name')}\nТелефон: ${f.get('phone')}\nКомментарий: ${f.get('comment') || '—'}\n\n${lines.join('\n')}\n\nИтого: ${fmt(total)}`;
+      location.href = `mailto:kazhloptorg@mail.ru?subject=${encodeURIComponent('Заказ с сайта hloptorg.kz')}&body=${encodeURIComponent(body)}`;
+      document.querySelector('[data-order-ok]').hidden = false;
+    });
+  }
+
+  // появление карточек при прокрутке
+  const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  // плавный скролл, как на главной
+  if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lenis = new Lenis({ lerp: 0.09, anchors: true });
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+
+  badge();
+  window.lucide?.createIcons();
+})();

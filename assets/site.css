@@ -1,0 +1,29 @@
+body { -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.link-arrow svg { transition: transform .2s; }
+.link-arrow:hover svg { transform: translateX(3px); }
+.btn-lift { transition: background-color .25s, transform .25s, box-shadow .25s; }
+.btn-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(0,0,0,.35); }
+.field { width:100%; border:1px solid #dcd7cd; border-radius:8px; background:#fbfaf7; padding:12px 14px; font-size:14px; outline:none; transition:border-color .2s, box-shadow .2s; }
+.field:focus { border-color:#2f6e4c; box-shadow:0 0 0 3px rgba(47,110,76,.15); }
+.p-card { transition: transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s; }
+.p-card:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -18px rgba(28,36,31,.35); }
+.p-card img { transition: transform .5s ease; }
+.p-card:hover img { transform: scale(1.04); }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
+.reveal.in { opacity: 1; transform: none; }
+.prose-shop p { margin: 0 0 .9em; }
+.prose-shop ul, .prose-shop ol { margin: 0 0 1em 1.2em; list-style: disc; }
+.prose-shop li { margin: .25em 0; }
+.prose-shop h2, .prose-shop h3, .prose-shop h4 { font-weight: 700; margin: 1.2em 0 .5em; font-size: 1.05em; }
+.prose-shop table { width: 100%; border-collapse: collapse; margin: 0 0 1em; font-size: 13px; }
+.prose-shop td, .prose-shop th { border: 1px solid #e3ded4; padding: 8px 10px; text-align: left; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+/* макет рассчитан на ~1280px: на широких экранах масштабируем страницу пропорционально (как на главной) */
+@media (min-width: 1440px) { body { zoom: 1.125; } }
+@media (min-width: 1600px) { body { zoom: 1.25; } }
+@media (min-width: 1800px) { body { zoom: 1.4; } }
+@media (min-width: 2200px) { body { zoom: 1.7; } }
+@media (min-width: 2800px) { body { zoom: 2.1; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none!important; animation:none!important; } .reveal { opacity:1; transform:none; } }
