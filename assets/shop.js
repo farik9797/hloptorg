@@ -52,31 +52,59 @@
     const sort = document.querySelector('[data-sort]');
     const count = document.querySelector('[data-count]');
     const empty = document.querySelector('[data-empty]');
+    const pager = document.querySelector('[data-pager]');
+    const PER = 24;  // делится на 2, 3 и 4 колонки
     let chip = 'all';
     const params = new URLSearchParams(location.search);
     if (search && params.get('q')) search.value = params.get('q');
+    let page = Math.max(1, parseInt(params.get('page')) || 1);
 
-    function apply() {
+    function apply(scroll) {
       const q = (search?.value || '').trim().toLowerCase();
-      let shown = cards.filter(c => {
-        const okQ = !q || c.dataset.name.includes(q);
-        const okC = chip === 'all' || c.dataset.cats.split(' ').includes(chip);
-        c.hidden = !(okQ && okC);
-        return !c.hidden;
-      });
       const m = sort?.value || 'order';
       const by = { order: (a, b) => a.dataset.order - b.dataset.order,
                    asc: (a, b) => a.dataset.price - b.dataset.price,
                    desc: (a, b) => b.dataset.price - a.dataset.price,
                    name: (a, b) => a.dataset.name.localeCompare(b.dataset.name, 'ru') }[m];
+      const matched = cards.filter(c => (!q || c.dataset.name.includes(q)) && (chip === 'all' || c.dataset.cats.split(' ').includes(chip))).sort(by);
+      const pages = Math.max(1, Math.ceil(matched.length / PER));
+      page = Math.min(page, pages);
+      const onPage = new Set(matched.slice((page - 1) * PER, page * PER));
+      cards.forEach(c => { c.hidden = !onPage.has(c); });
       cards.slice().sort(by).forEach(c => grid.appendChild(c));
-      if (count) count.textContent = shown.length;
-      if (empty) empty.hidden = shown.length > 0;
+      if (count) count.textContent = matched.length;
+      if (empty) empty.hidden = matched.length > 0;
+      renderPager(pages);
+      const u = new URL(location.href);
+      page > 1 ? u.searchParams.set('page', page) : u.searchParams.delete('page');
+      history.replaceState(null, '', u);
+      if (scroll) grid.closest('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    search?.addEventListener('input', apply);
-    sort?.addEventListener('change', apply);
+
+    function renderPager(pages) {
+      if (!pager) return;
+      if (pages < 2) { pager.innerHTML = ''; return; }
+      // 1 … p-1 p p+1 … N
+      const nums = [...new Set([1, page - 1, page, page + 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
+      const btn = 'flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-full px-3 text-[13px] font-semibold transition-colors';
+      let html = `<button type="button" data-page="${page - 1}" ${page === 1 ? 'disabled' : ''} class="${btn} border border-ink/15 hover:border-leaf disabled:pointer-events-none disabled:opacity-30" aria-label="Предыдущая страница">←</button>`;
+      nums.forEach((n, i) => {
+        if (i && n - nums[i - 1] > 1) html += '<span class="px-1 text-ink/40">…</span>';
+        html += n === page
+          ? `<span aria-current="page" class="${btn} bg-pine-700 text-white">${n}</span>`
+          : `<button type="button" data-page="${n}" class="${btn} hover:bg-white">${n}</button>`;
+      });
+      html += `<button type="button" data-page="${page + 1}" ${page === pages ? 'disabled' : ''} class="${btn} border border-ink/15 hover:border-leaf disabled:pointer-events-none disabled:opacity-30" aria-label="Следующая страница">→</button>`;
+      pager.innerHTML = html;
+    }
+    pager?.addEventListener('click', e => {
+      const b = e.target.closest('[data-page]'); if (!b || b.disabled) return;
+      page = +b.dataset.page; apply(true);
+    });
+    search?.addEventListener('input', () => { page = 1; apply(); });
+    sort?.addEventListener('change', () => { page = 1; apply(); });
     document.querySelectorAll('[data-chip]').forEach(b => b.addEventListener('click', () => {
-      chip = b.dataset.chip;
+      chip = b.dataset.chip; page = 1;
       document.querySelectorAll('[data-chip]').forEach(x => x.setAttribute('aria-pressed', x === b));
       apply();
     }));

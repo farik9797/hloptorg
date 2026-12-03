@@ -57,8 +57,8 @@ def head(title, desc, root, extra=''):
 
 def nav_links(root):
     # пункты как в макете; «Доставка и оплата» — в футере
-    return [('О компании', f'{root}#about'), ('Продукция', f'{root}catalog/'), ('Производство', f'{root}#about'),
-            ('Партнёрам', f'{root}#advantages'), ('Контакты', f'{root}kontakty/')]
+    return [('О компании', f'{root}o-kompanii/'), ('Продукция', f'{root}catalog/'), ('Производство', f'{root}proizvodstvo/'),
+            ('Партнёрам', f'{root}partneram/'), ('Контакты', f'{root}kontakty/')]
 
 def header(root, active=''):
     links = ''.join(f'<a href="{u}" class="{"text-white" if t == active else "text-white/85"} hover:text-white transition-colors">{t}</a>' for t, u in nav_links(root))
@@ -192,6 +192,7 @@ def catalog_page(root, cat=None):
       <div data-grid class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4 min-[1600px]:grid-cols-4">
 {grid}
       </div>
+      <nav data-pager aria-label="Страницы каталога" class="mt-8 flex flex-wrap items-center justify-center gap-1.5"></nav>
       <p data-empty hidden class="rounded-2xl bg-white p-10 text-center text-[14px] text-ink/60">Ничего не нашлось. Попробуйте другой запрос или позвоните: <a href="tel:{PHONE_T}" class="font-semibold text-leaf">{PHONE}</a></p>
     </div>
   </div>
@@ -330,8 +331,79 @@ KONTAKTY = f'''
     </div>
   </div>'''
 
+
+# ---------- о компании, производство, партнёрам (факты — со страниц hloptorg.kz «О нас» и главной) ----------
+def banner(img, alt, root='../'):
+    return f'<div class="reveal mt-6 aspect-[21/9] overflow-hidden rounded-2xl"><img src="{root}img/{img}" alt="{alt}" class="h-full w-full object-cover"></div>'
+
+def cta(title, root='../'):
+    return f"""<div class="reveal mt-12 flex flex-wrap items-center gap-4 rounded-2xl bg-pine-700 p-6 text-white sm:p-8">
+    <p class="flex-1 text-[18px] font-bold">{title}</p>
+    <a href="tel:{PHONE_T}" class="btn-lift inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-bold text-ink"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
+    <a href="{root}catalog/" class="btn-lift link-arrow inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-[13px] font-bold">Каталог <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+  </div>"""
+
+def stat(n, t):
+    return f'<div class="reveal rounded-2xl bg-white p-6"><p class="text-[34px] font-extrabold tracking-tight text-pine">{n}</p><p class="mt-1 text-[13px] text-ink/70">{t}</p></div>'
+
+O_KOMPANII = f"""
+  <div class="mt-6 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+    <div class="space-y-4 text-[15px] leading-relaxed text-ink/85">
+      <p>ТОО «КазХлопТорг» работает с мая 2013 года. Шьём и поставляем текстиль для гостиниц, ресторанов, бань, саун и спа, а ещё для медучреждений, детских садов, пансионатов, пассажирских перевозок и вооружённых сил. Есть и домашний текстиль.</p>
+      <p>Хлопок для продукции выращиваем сами, на юге Казахстана. Шьём в Алматы. За эти годы сделали много текстильных проектов по всей стране.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      {stat('2013', 'год основания')}
+      {stat('600 м²', 'производство в Алматы')}
+      {stat(str(len(PRODS)), 'товаров в каталоге')}
+      {stat('РК', 'доставка по всему Казахстану')}
+    </div>
+  </div>
+  {banner('cotton.webp', 'Хлопок')}
+  <h2 class="mt-12 text-[22px] font-bold tracking-tight">Что производим</h2>
+  <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    {tile('bed-double', 'Для гостиниц', 'Постельное бельё, наматрасники, махровые изделия, одеяла, подушки, покрывала.')}
+    {tile('house', 'Для дома', 'Одеяла, подушки, матрасы, постельное бельё, покрывала и пледы.')}
+    {tile('layers', 'Технические ткани', 'Марля, бязь, набивные и отбелённые ткани, вафельное и нетканое полотно, технические салфетки.')}
+    {tile('package', 'Другое', 'Вата хлопковая, корпе с казахским орнаментом, наперники, шпагаты и нити, брезентовый полог, мешки, полиэтиленовая плёнка.')}
+  </div>
+  {cta('Подберём текстиль под ваш объект')}"""
+
+PROIZVODSTVO = f"""
+  {banner('factory.webp', 'Цех КазХлопТорг')}
+  <div class="mt-10 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+    <div class="space-y-4 text-[15px] leading-relaxed text-ink/85">
+      <p>Цех находится в Алматы, площадь 600 м². Здесь шьём гостиничный и домашний текстиль, спецодежду и медицинскую униформу, делаем технические ткани, шпагаты и нити, хлопковую вату.</p>
+      <p>Оборудование стоит японское. Перед запуском каждую линию проверяли. Ткань подбираем под изделие, за кроем и пошивом следят швеи с опытом: от этого зависит, сколько прослужит вещь.</p>
+      <p>Сырьё своё. Хлопок растёт на наших полях на юге Казахстана, поэтому качество ткани мы контролируем с самого начала.</p>
+    </div>
+    <div class="grid content-start gap-3">
+      {stat('600 м²', 'площадь цеха в Алматы')}
+      {stat('Япония', 'страна-производитель оборудования')}
+    </div>
+  </div>
+  {cta('Сошьём партию под ваш заказ')}"""
+
+PARTNERAM = f"""
+  <p class="mt-4 max-w-[720px] text-[15px] leading-relaxed text-ink/85">Обеспечиваем текстилем гостиницы, санатории, медучреждения, детские сады, пансионаты, рестораны и спа. Берём заявки на любой объём и отправляем в регионы.</p>
+  {banner('towels-wide.webp', 'Махровые полотенца')}
+  <h2 class="mt-12 text-[22px] font-bold tracking-tight">Условия для оптовых покупателей</h2>
+  <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    {tile('truck', 'Бесплатно по Алматы', 'Для оптовых заказов доставка по городу бесплатная: транспортной компанией или курьером.')}
+    {tile('map', 'Весь Казахстан', 'В регионы отправляем любой транспортной компанией на ваш выбор, по её тарифу.')}
+    {tile('landmark', 'Безналичный расчёт', 'Работаем по безналу, выставляем счёт на юрлицо или ИП.')}
+    {tile('factory', 'Своё производство', 'Шьём в Алматы из собственного хлопка, поэтому берём заказы любого объёма.')}
+  </div>
+  <h2 class="mt-12 text-[22px] font-bold tracking-tight">С чем приходят к нам</h2>
+  <div class="mt-5 grid gap-4 md:grid-cols-3">
+    {tile('hotel', 'Гостиницы и пансионаты', f'<a href="../catalog/tekstil-dlya-gostinicz-i-domov-otdyha/" class="font-semibold text-leaf hover:underline">Текстиль для гостиниц</a>: бельё, наматрасники, подушки, полотенца, покрывала.')}
+    {tile('stethoscope', 'Медучреждения и детсады', f'<a href="../catalog/postelnoe-bele-iz-hlopka/" class="font-semibold text-leaf hover:underline">Постельное бельё из бязи</a>, одеяла, матрасы, полотенца.')}
+    {tile('shield', 'Силовые структуры', f'<a href="../catalog/tekstil-dlya-voennyh-struktur/" class="font-semibold text-leaf hover:underline">Текстиль для военных структур</a>, брезентовый полог, мешки.')}
+  </div>
+  {cta('Пришлём прайс и рассчитаем партию')}"""
+
 # ---------- сборка ----------
-for d in ('catalog', 'product', 'cart', 'dostavka', 'kontakty'):
+for d in ('catalog', 'product', 'cart', 'dostavka', 'kontakty', 'o-kompanii', 'proizvodstvo', 'partneram'):
     shutil.rmtree(d, ignore_errors=True)
 write('catalog/index.html', catalog_page('../'))
 for c in TOPS:
@@ -340,6 +412,9 @@ for p in PRODS:
     write(f'product/{p["slug"]}/index.html', product_page(p))
 write('cart/index.html', cart_page())
 write('dostavka/index.html', info_page('dostavka', 'Доставка и оплата', 'Доставка текстиля КазХлопТорг по Казахстану: транспортная компания, курьер, самовывоз в Алматы. Безналичный расчёт.', DOSTAVKA))
+write('o-kompanii/index.html', info_page('o-kompanii', 'О компании', 'ТОО «КазХлопТорг» с 2013 года шьёт текстиль для гостиниц, медучреждений и дома из собственного хлопка. Производство в Алматы.', O_KOMPANII))
+write('proizvodstvo/index.html', info_page('proizvodstvo', 'Производство', 'Цех КазХлопТорг в Алматы, 600 м², японское оборудование, собственный хлопок с юга Казахстана.', PROIZVODSTVO))
+write('partneram/index.html', info_page('partneram', 'Партнёрам', 'Текстиль оптом для гостиниц, санаториев, медучреждений и детсадов: бесплатная доставка по Алматы, отправка по Казахстану, безналичный расчёт.', PARTNERAM))
 write('kontakty/index.html', info_page('kontakty', 'Контакты', f'Контакты КазХлопТорг: {ADDR}, {PHONE}, {EMAIL}.', KONTAKTY))
 prod_map = {p['id']: [p['name'], p['price'], f'img/p/{p["imgs"][0]}.webp' if p['imgs'] else 'img/logo-mark.png', p['slug']] for p in PRODS}
 write('assets/products.js', 'window.PRODUCTS = ' + json.dumps(prod_map, ensure_ascii=False, separators=(',', ':')) + ';\n')
