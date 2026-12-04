@@ -196,6 +196,7 @@ def catalog_page(root, cat=None):
           <i data-lucide="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50"></i>
           <select data-sort class="field cursor-pointer appearance-none !pr-10 sm:w-56"><option value="order">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select></label>
       </div>
+      <h2 class="sr-only">Товары</h2>
       <div data-grid class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4 min-[1600px]:grid-cols-4">
 {grid}
       </div>
