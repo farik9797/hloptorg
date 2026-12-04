@@ -328,9 +328,8 @@ KONTAKTY = f'''
       {tile('building-2', 'О компании', 'ТОО «КазХлопТорг», на рынке с мая 2013 года', 'h2')}
     </div>
     <div class="reveal relative min-h-[420px] overflow-hidden rounded-2xl bg-white">
-      <!-- OSM вместо виджета Яндекса: в поисковом виджете Яндекс показывал рекламу -->
-      <iframe title="КазХлопТорг на карте" src="https://www.openstreetmap.org/export/embed.html?bbox=76.8578%2C43.2325%2C76.8698%2C43.2385&layer=mapnik&marker=43.2355046%2C76.863826" class="absolute inset-0 h-full w-full border-0" loading="lazy"></iframe>
-      <a href="https://yandex.kz/maps/?pt=76.863826,43.2355046&z=17&l=map" target="_blank" rel="noopener" class="absolute bottom-10 left-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold shadow-lg transition-colors hover:text-leaf"><i data-lucide="route" class="h-4 w-4"></i>Построить маршрут</a>
+      <!-- 2ГИС: карточка фирмы на карте, без рекламы (поисковый виджет Яндекса показывал рекламу) -->
+      <iframe title="КазХлопТорг на карте 2ГИС" src="https://widgets.2gis.com/widget?type=firmsonmap&options=%7B%22pos%22%3A%7B%22lat%22%3A43.23557%2C%22lon%22%3A76.863647%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22almaty%22%7D%2C%22org%22%3A%2270000001040625718%22%7D" class="absolute inset-0 h-full w-full border-0" loading="lazy"></iframe>
     </div>
   </div>'''
 
