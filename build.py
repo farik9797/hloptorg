@@ -328,7 +328,9 @@ KONTAKTY = f'''
       {tile('building-2', 'О компании', 'ТОО «КазХлопТорг», на рынке с мая 2013 года', 'h2')}
     </div>
     <div class="reveal relative min-h-[420px] overflow-hidden rounded-2xl bg-white">
-      <iframe title="КазХлопТорг на карте" src="https://yandex.ru/map-widget/v1/?text={quote('Алматы, микрорайон Сайран, 14')}&z=16" class="absolute inset-0 h-full w-full" loading="lazy"></iframe>
+      <!-- OSM вместо виджета Яндекса: в поисковом виджете Яндекс показывал рекламу -->
+      <iframe title="КазХлопТорг на карте" src="https://www.openstreetmap.org/export/embed.html?bbox=76.8578%2C43.2325%2C76.8698%2C43.2385&layer=mapnik&marker=43.2355046%2C76.863826" class="absolute inset-0 h-full w-full border-0" loading="lazy"></iframe>
+      <a href="https://yandex.kz/maps/?pt=76.863826,43.2355046&z=17&l=map" target="_blank" rel="noopener" class="absolute bottom-10 left-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold shadow-lg transition-colors hover:text-leaf"><i data-lucide="route" class="h-4 w-4"></i>Построить маршрут</a>
     </div>
   </div>'''
 
