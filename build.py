@@ -386,23 +386,102 @@ PROIZVODSTVO = f"""
   </div>
   {cta('Сошьём партию под ваш заказ')}"""
 
-PARTNERAM = f"""
-  <p class="mt-4 max-w-[720px] text-[15px] leading-relaxed text-ink/85">Обеспечиваем текстилем гостиницы, санатории, медучреждения, детские сады, пансионаты, рестораны и спа. Берём заявки на любой объём и отправляем в регионы.</p>
-  {banner('towels-wide.webp?v=6', 'Махровые полотенца')}
-  <h2 class="mt-12 text-[22px] font-bold tracking-tight">Условия для оптовых покупателей</h2>
-  <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-    {tile('truck', 'Бесплатно по Алматы', 'Для оптовых заказов доставка по городу бесплатная: транспортной компанией или курьером.')}
-    {tile('map', 'Весь Казахстан', 'В регионы отправляем любой транспортной компанией на ваш выбор, по её тарифу.')}
-    {tile('landmark', 'Безналичный расчёт', 'Работаем по безналу, выставляем счёт на юрлицо или ИП.')}
-    {tile('factory', 'Своё производство', 'Шьём в Алматы из собственного хлопка, поэтому берём заказы любого объёма.')}
+def aud(img, t, s, href):
+    return f"""<a href="{href}" class="p-card reveal group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl text-white">
+      <img src="../img/{img}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
+      <span class="absolute inset-0 bg-gradient-to-t from-pine-900/95 via-pine-900/45 to-transparent"></span>
+      <span class="relative p-6"><span class="text-[18px] font-bold">{t}</span>
+        <span class="mt-2 block text-[13px] leading-relaxed text-white/80">{s}</span>
+        <span class="link-arrow mt-4 inline-flex items-center gap-2 text-[13px] font-semibold">В каталог <i data-lucide="arrow-right" class="h-4 w-4"></i></span></span></a>"""
+
+def step(n, t, s):
+    return f'<li class="reveal relative rounded-2xl bg-white p-6"><span class="text-[13px] font-bold text-leaf">0{n}</span><h3 class="mt-3 text-[16px] font-bold">{t}</h3><p class="mt-2 text-[13px] leading-relaxed text-ink/75">{s}</p></li>'
+
+def partneram_page():
+    root = '../'
+    return head('Партнёрам | КазХлопТорг', 'Текстиль оптом для гостиниц, санаториев, медучреждений и детсадов: бесплатная доставка по Алматы, отправка по Казахстану, безналичный расчёт.', root) + header(root, 'Партнёрам') + f"""
+<section class="relative overflow-hidden bg-pine-900 text-white">
+  <img src="../img/factory.webp?v=5" alt="Цех КазХлопТорг" class="absolute inset-y-0 right-0 hidden h-full w-[55%] object-cover lg:block">
+  <span class="absolute inset-y-0 right-0 hidden w-[55%] bg-gradient-to-r from-pine-900 via-pine-900/60 to-pine-900/10 lg:block"></span>
+  <div class="relative mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12 lg:pb-24">
+    <nav aria-label="Хлебные крошки" class="flex items-center gap-2 text-[12px] text-white/60"><a href="../" class="hover:text-white">Главная</a><span class="text-white/30">/</span><span>Партнёрам</span></nav>
+    <p class="mt-10 text-[13px] font-semibold text-[#8fc4a5]">Оптовым покупателям</p>
+    <h1 class="mt-3 max-w-[560px] text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[44px]">Текстиль для гостиниц, медучреждений и детских садов</h1>
+    <p class="mt-5 max-w-[500px] text-[15px] leading-relaxed text-white/80">Шьём в Алматы из своего хлопка. Берём заявки на любой объём, по городу оптовикам возим бесплатно, в регионы отправляем транспортной компанией.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#zayavka" class="btn-lift link-arrow inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[13px] font-bold text-ink">Запросить прайс <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      <a href="tel:{PHONE_T}" class="btn-lift inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3.5 text-[13px] font-bold hover:bg-white/10"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
+    </div>
+    <dl class="mt-14 grid max-w-[620px] grid-cols-2 gap-x-8 gap-y-6 border-t border-white/15 pt-8 sm:grid-cols-4">
+      <div><dt class="text-[12px] text-white/60">на рынке</dt><dd class="mt-1 text-[24px] font-extrabold">с 2013</dd></div>
+      <div><dt class="text-[12px] text-white/60">цех в Алматы</dt><dd class="mt-1 text-[24px] font-extrabold">600 м²</dd></div>
+      <div><dt class="text-[12px] text-white/60">товаров</dt><dd class="mt-1 text-[24px] font-extrabold">{len(PRODS)}</dd></div>
+      <div><dt class="text-[12px] text-white/60">доставка</dt><dd class="mt-1 text-[24px] font-extrabold">вся РК</dd></div>
+    </dl>
   </div>
-  <h2 class="mt-12 text-[22px] font-bold tracking-tight">С чем приходят к нам</h2>
-  <div class="mt-5 grid gap-4 md:grid-cols-3">
-    {tile('hotel', 'Гостиницы и пансионаты', f'<a href="../catalog/tekstil-dlya-gostinicz-i-domov-otdyha/" class="font-semibold text-leaf hover:underline">Текстиль для гостиниц</a>: бельё, наматрасники, подушки, полотенца, покрывала.')}
-    {tile('stethoscope', 'Медучреждения и детсады', f'<a href="../catalog/postelnoe-bele-iz-hlopka/" class="font-semibold text-leaf hover:underline">Постельное бельё из бязи</a>, одеяла, матрасы, полотенца.')}
-    {tile('shield', 'Силовые структуры', f'<a href="../catalog/tekstil-dlya-voennyh-struktur/" class="font-semibold text-leaf hover:underline">Текстиль для военных структур</a>, брезентовый полог, мешки.')}
-  </div>
-  {cta('Пришлём прайс и рассчитаем партию')}"""
+</section>
+
+<main class="mx-auto max-w-[1200px] px-6 pb-16 lg:px-12">
+  <section class="pt-16">
+    <h2 class="text-[26px] font-bold tracking-tight sm:text-[30px]">Кому поставляем</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {aud('cat-bedding.webp?v=2', 'Гостиницы и пансионаты', 'Бельё, наматрасники, подушки, полотенца, покрывала.', '../catalog/tekstil-dlya-gostinicz-i-domov-otdyha/')}
+      {aud('cat-pillows.webp?v=4', 'Медучреждения и детсады', 'Постельное бельё из бязи, одеяла, матрасы, полотенца.', '../catalog/postelnoe-bele-iz-hlopka/')}
+      {aud('cat-towels.webp?v=2', 'Рестораны, бани и спа', 'Махровые полотенца и банный текстиль.', '../catalog/polotencza/')}
+      {aud('cat-blankets.webp?v=2', 'Силовые структуры', 'Текстиль для военных, брезентовый полог, мешки.', '../catalog/tekstil-dlya-voennyh-struktur/')}
+    </div>
+  </section>
+
+  <section class="pt-16">
+    <h2 class="text-[26px] font-bold tracking-tight sm:text-[30px]">Условия</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {tile('truck', 'Бесплатно по Алматы', 'Оптовые заказы по городу возим бесплатно: транспортной компанией или курьером.')}
+      {tile('map', 'Весь Казахстан', 'В регионы отправляем любой транспортной компанией на ваш выбор, по её тарифу.')}
+      {tile('landmark', 'Безналичный расчёт', 'Работаем по безналу, выставляем счёт на юрлицо или ИП.')}
+      {tile('factory', 'Своё производство', 'Шьём в Алматы из собственного хлопка, поэтому берём заказы любого объёма.')}
+    </div>
+  </section>
+
+  <section class="pt-16">
+    <h2 class="text-[26px] font-bold tracking-tight sm:text-[30px]">Как начать работу</h2>
+    <ol class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {step(1, 'Заявка', 'Оставьте заявку ниже или позвоните. Напишите, что нужно и в каком количестве.')}
+      {step(2, 'Прайс и расчёт', 'Менеджер пришлёт прайс и посчитает партию с доставкой.')}
+      {step(3, 'Счёт', 'Выставим счёт на вашу компанию, оплата по безналу.')}
+      {step(4, 'Доставка', 'По Алматы привезём бесплатно, в регионы отправим транспортной компанией.')}
+    </ol>
+  </section>
+
+  <section id="zayavka" class="reveal mt-16 grid scroll-mt-24 overflow-hidden rounded-2xl bg-pine-700 text-white lg:grid-cols-[1fr_1.1fr]">
+    <div class="p-8 sm:p-10">
+      <h2 class="text-[26px] font-bold tracking-tight sm:text-[30px]">Пришлём прайс и рассчитаем партию</h2>
+      <p class="mt-3 max-w-[420px] text-[14px] leading-relaxed text-white/75">Оставьте контакты, менеджер свяжется в рабочее время: Пн–Пт, 9:00–18:00.</p>
+      <ul class="mt-8 space-y-3 text-[14px]">
+        <li><a href="tel:{PHONE_T}" class="inline-flex items-center gap-3 hover:text-[#8fc4a5]"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a></li>
+        <li><a href="tel:+77712653338" class="inline-flex items-center gap-3 hover:text-[#8fc4a5]"><i data-lucide="smartphone" class="h-4 w-4"></i>{PHONE2}</a></li>
+        <li><a href="mailto:{EMAIL}" class="inline-flex items-center gap-3 hover:text-[#8fc4a5]"><i data-lucide="mail" class="h-4 w-4"></i>{EMAIL}</a></li>
+      </ul>
+    </div>
+    <form data-partner class="grid content-start gap-3 bg-white p-6 text-ink sm:grid-cols-2 sm:p-8">
+      <label class="block"><span class="text-[12px] font-semibold text-ink/70">Имя</span><input name="name" required class="field mt-1.5" autocomplete="name"></label>
+      <label class="block"><span class="text-[12px] font-semibold text-ink/70">Телефон</span><input name="phone" type="tel" required class="field mt-1.5" autocomplete="tel"></label>
+      <label class="block sm:col-span-2"><span class="text-[12px] font-semibold text-ink/70">Компания</span><input name="company" class="field mt-1.5" autocomplete="organization"></label>
+      <label class="block sm:col-span-2"><span class="text-[12px] font-semibold text-ink/70">Что нужно и сколько</span><textarea name="comment" rows="3" class="field mt-1.5 resize-none"></textarea></label>
+      <button class="btn-lift link-arrow inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-pine-700 px-6 py-3.5 text-[13px] font-bold text-white hover:bg-pine-900 sm:col-span-2">Отправить заявку <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+      <p data-ok hidden class="text-[13px] font-semibold text-leaf sm:col-span-2">Открылся почтовый клиент с заявкой. Отправьте письмо, и мы ответим.</p>
+    </form>
+  </section>
+</main>
+<script>
+// shortcut: без бэкенда заявка уходит письмом через почтовый клиент; в WP заменить на обработчик формы
+document.querySelector('[data-partner]').addEventListener('submit', e => {{
+  e.preventDefault(); const f = new FormData(e.target);
+  const body = `Заявка партнёра с сайта\\n\\nИмя: ${{f.get('name')}}\\nТелефон: ${{f.get('phone')}}\\nКомпания: ${{f.get('company') || '—'}}\\n\\n${{f.get('comment') || ''}}`;
+  location.href = 'mailto:{EMAIL}?subject=' + encodeURIComponent('Оптовая заявка с сайта hloptorg.kz') + '&body=' + encodeURIComponent(body);
+  e.target.querySelector('[data-ok]').hidden = false;
+}});
+</script>
+""" + footer(root) + scripts(root)
 
 # ---------- сборка ----------
 for d in ('catalog', 'product', 'cart', 'dostavka', 'kontakty', 'o-kompanii', 'proizvodstvo', 'partneram'):
@@ -416,7 +495,7 @@ write('cart/index.html', cart_page())
 write('dostavka/index.html', info_page('dostavka', 'Доставка и оплата', 'Доставка текстиля КазХлопТорг по Казахстану: транспортная компания, курьер, самовывоз в Алматы. Безналичный расчёт.', DOSTAVKA))
 write('o-kompanii/index.html', info_page('o-kompanii', 'О компании', 'ТОО «КазХлопТорг» с 2013 года шьёт текстиль для гостиниц, медучреждений и дома из собственного хлопка. Производство в Алматы.', O_KOMPANII))
 write('proizvodstvo/index.html', info_page('proizvodstvo', 'Производство', 'Цех КазХлопТорг в Алматы, 600 м², японское оборудование, собственный хлопок с юга Казахстана.', PROIZVODSTVO))
-write('partneram/index.html', info_page('partneram', 'Партнёрам', 'Текстиль оптом для гостиниц, санаториев, медучреждений и детсадов: бесплатная доставка по Алматы, отправка по Казахстану, безналичный расчёт.', PARTNERAM))
+write('partneram/index.html', partneram_page())
 write('kontakty/index.html', info_page('kontakty', 'Контакты', f'Контакты КазХлопТорг: {ADDR}, {PHONE}, {EMAIL}.', KONTAKTY))
 prod_map = {p['id']: [p['name'], p['price'], f'img/p/{p["imgs"][0]}.webp' if p['imgs'] else 'img/logo-mark.png', p['slug']] for p in PRODS}
 write('assets/products.js', 'window.PRODUCTS = ' + json.dumps(prod_map, ensure_ascii=False, separators=(',', ':')) + ';\n')
