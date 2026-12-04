@@ -11,8 +11,21 @@
   const setQty = (id, q) => { const c = read(); if (q > 0) c[id] = Math.min(999, q); else delete c[id]; write(c); };
 
   function badge() {
-    const n = Object.values(read()).reduce((a, b) => a + b, 0);
+    const c = read(), n = Object.values(c).reduce((a, b) => a + b, 0);
     document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = n; el.hidden = !n; });
+    // товар уже в корзине: зелёная кнопка с галочкой
+    let changed = false;
+    document.querySelectorAll('[data-add]').forEach(b => {
+      const on = !!c[b.dataset.add];
+      if (b.classList.contains('is-added') === on) return;
+      b.classList.toggle('is-added', on); changed = true;
+      const ic = document.createElement('i');
+      ic.setAttribute('data-lucide', on ? 'check' : 'shopping-bag'); ic.className = 'h-4 w-4';
+      b.querySelector('svg, i')?.replaceWith(ic);
+      if (b.hasAttribute('data-with-qty')) b.lastChild.textContent = on ? 'В корзине' : 'В корзину';
+      else b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^В корзин[уе]/, on ? 'В корзине' : 'В корзину'));
+    });
+    if (changed) window.lucide?.createIcons();
   }
 
   let toastT;

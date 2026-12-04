@@ -3,6 +3,9 @@
 Запуск: python3 build.py  (главная index.html правится вручную)."""
 import json, html, os, shutil
 from urllib.parse import quote
+# версия ассетов против кеша браузера: меняется при каждой правке site.css / shop.js / popup.js
+import hashlib
+ASSET_V = hashlib.md5(b"".join(open(f"assets/{n}", "rb").read() for n in ("site.css", "shop.js", "popup.js"))).hexdigest()[:8]
 
 D = json.load(open('data/catalog.json', encoding='utf-8'))
 CATS = {c['id']: c for c in D['cats']}
@@ -48,7 +51,7 @@ def head(title, desc, root, extra=''):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/site.css?v={ASSET_V}">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="{root}assets/tw.js"></script>
 {extra}</head>
@@ -118,8 +121,8 @@ def scripts(root, products_js=False):
     return f'''<script>window.ROOT = '{root}';</script>
 {pj}<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
-<script src="{root}assets/shop.js"></script>
-<script src="{root}assets/popup.js"></script>
+<script src="{root}assets/shop.js?v={ASSET_V}"></script>
+<script src="{root}assets/popup.js?v={ASSET_V}"></script>
 </body>
 </html>
 '''

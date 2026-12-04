@@ -6,6 +6,8 @@ html.lenis, html.lenis body { height: auto; }
 .btn-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(0,0,0,.35); }
 .field { width:100%; border:1px solid #dcd7cd; border-radius:8px; background:#fbfaf7; padding:12px 14px; font-size:14px; outline:none; transition:border-color .2s, box-shadow .2s; }
 .field:focus { border-color:#2f6e4c; box-shadow:0 0 0 3px rgba(47,110,76,.15); }
+.is-added { background-color:#2f6e4c !important; }
+.is-added:hover { background-color:#245a3d !important; }
 .p-card { transition: transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s; }
 .p-card:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -18px rgba(28,36,31,.35); }
 .p-card img { transition: transform .5s ease; }
