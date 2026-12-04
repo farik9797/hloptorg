@@ -1,4 +1,5 @@
 body { -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }  /* иначе tailwind-классы flex/grid перебивают атрибут hidden */
 html.lenis, html.lenis body { height: auto; }
 .link-arrow svg { transition: transform .2s; }
 .link-arrow:hover svg { transform: translateX(3px); }
