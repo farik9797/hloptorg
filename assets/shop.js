@@ -66,7 +66,9 @@
     const count = document.querySelector('[data-count]');
     const empty = document.querySelector('[data-empty]');
     const pager = document.querySelector('[data-pager]');
-    const PER = 24;  // делится на 2, 3 и 4 колонки
+    // 2 колонки на телефоне — 16, 3–4 колонки — 24: ряды всегда полные
+    const mq = matchMedia('(min-width: 768px)');
+    let PER = mq.matches ? 24 : 16;
     let chip = 'all';
     const params = new URLSearchParams(location.search);
     if (search && params.get('q')) search.value = params.get('q');
@@ -113,6 +115,10 @@
     pager?.addEventListener('click', e => {
       const b = e.target.closest('[data-page]'); if (!b || b.disabled) return;
       page = +b.dataset.page; apply(true);
+    });
+    mq.addEventListener('change', () => {
+      const first = (page - 1) * PER;                // остаёмся на тех же товарах
+      PER = mq.matches ? 24 : 16; page = Math.floor(first / PER) + 1; apply();
     });
     search?.addEventListener('input', () => { page = 1; apply(); });
     sort?.addEventListener('change', () => { page = 1; apply(); });
