@@ -71,6 +71,7 @@ def header(root, active=''):
     </a>
     <nav class="ml-4 hidden items-center gap-6 whitespace-nowrap text-[13px] font-semibold xl:flex">{links}</nav>
     <a href="tel:{PHONE_T}" class="ml-auto hidden items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors md:flex"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
+    <a href="{root}kontakty/" data-popup="call" class="hidden whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[12px] font-bold text-ink hover:bg-sand transition-colors lg:inline-block">Обратный звонок</a>
     <a href="{root}cart/" class="relative ml-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors md:ml-2" aria-label="Корзина">
       <i data-lucide="shopping-bag" class="h-[18px] w-[18px]"></i>
       <span data-cart-count hidden class="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-leaf px-1 text-center text-[10px] font-bold leading-[18px]">0</span>
@@ -82,6 +83,7 @@ def header(root, active=''):
       <nav class="absolute inset-x-4 top-[76px] flex flex-col rounded-2xl bg-pine-900/95 p-3 text-[15px] font-semibold shadow-2xl backdrop-blur" onclick="if(event.target.closest('a'))this.parentElement.open=false">
         {mob}
         <a href="tel:{PHONE_T}" class="mt-2 flex items-center gap-2 border-t border-white/10 px-4 py-3"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
+        <a href="{root}kontakty/" data-popup="call" class="mx-1 mb-1 rounded-full bg-white px-5 py-3 text-center text-[13px] font-bold text-ink">Обратный звонок</a>
       </nav>
     </details>
   </div>
@@ -117,6 +119,7 @@ def scripts(root, products_js=False):
 {pj}<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
 <script src="{root}assets/shop.js"></script>
+<script src="{root}assets/popup.js"></script>
 </body>
 </html>
 '''
@@ -250,6 +253,7 @@ def product_page(p):
         <button type="button" data-add="{p['id']}" data-with-qty class="btn-lift link-arrow inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-pine-700 px-7 text-[14px] font-bold text-white hover:bg-leaf"><i data-lucide="shopping-bag" class="h-4 w-4"></i>В корзину</button>
         <a href="tel:{PHONE_T}" class="btn-lift inline-flex h-12 items-center gap-2 rounded-full border border-ink/20 px-6 text-[14px] font-bold hover:border-leaf hover:text-leaf"><i data-lucide="phone" class="h-4 w-4"></i>Заказать по телефону</a>
       </div>
+      <button type="button" data-popup="price" class="link-arrow mt-4 inline-flex cursor-pointer items-center gap-2 text-[13px] font-bold text-pine hover:text-leaf transition-colors"><i data-lucide="file-text" class="h-4 w-4"></i>Запросить оптовый прайс <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
       <ul class="mt-8 grid gap-4 rounded-2xl bg-white p-5">{perks_html}</ul>
     </div>
   </div>
@@ -409,7 +413,7 @@ def partneram_page():
     <h1 class="mt-3 max-w-[560px] text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[44px]">Текстиль для гостиниц, медучреждений и детских садов</h1>
     <p class="mt-5 max-w-[500px] text-[15px] leading-relaxed text-white/80">Шьём в Алматы из своего хлопка. Берём заявки на любой объём, по городу оптовикам возим бесплатно, в регионы отправляем транспортной компанией.</p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href="#zayavka" class="btn-lift link-arrow inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[13px] font-bold text-ink">Запросить прайс <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      <a href="#zayavka" data-popup="price" class="btn-lift link-arrow inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[13px] font-bold text-ink">Запросить прайс <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
       <a href="tel:{PHONE_T}" class="btn-lift inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3.5 text-[13px] font-bold hover:bg-white/10"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
     </div>
     <dl class="mt-14 grid max-w-[620px] grid-cols-2 gap-x-8 gap-y-6 border-t border-white/15 pt-8 sm:grid-cols-4">

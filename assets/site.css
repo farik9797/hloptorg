@@ -26,4 +26,12 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 1800px) { body { zoom: 1.4; } }
 @media (min-width: 2200px) { body { zoom: 1.7; } }
 @media (min-width: 2800px) { body { zoom: 2.1; } }
+.popup { padding:0; border:0; background:transparent; max-width:none; max-height:none; margin:auto; overflow:visible; }
+.popup::backdrop { background:rgba(20,35,27,.55); backdrop-filter:blur(4px); }
+.popup[open] { animation:popIn .35s cubic-bezier(.22,1,.36,1); }
+.popup[open]::backdrop { animation:fadeIn .3s ease; }
+@keyframes popIn { from { opacity:0; transform:translateY(16px) scale(.97); } }
+@keyframes fadeIn { from { opacity:0; } }
+html.popup-open { overflow:hidden; }
+.popup [hidden] { display:none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none!important; animation:none!important; } .reveal { opacity:1; transform:none; } }
