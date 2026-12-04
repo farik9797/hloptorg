@@ -129,12 +129,12 @@ def crumbs(root, items):
 
 def card(p, root, i=0):
     cat = CATS[top(p['cats'][0])]['name'] if p['cats'] else ''
-    pic = (f'<img src="{img(p, root)}" alt="{e(p["name"])}" loading="lazy" class="h-full w-full object-contain p-4">' if p['imgs']
+    pic = (f'<img src="{img(p, root)}" alt="{e(p["name"])}" loading="lazy" class="h-full w-full object-cover">' if p['imgs']
            else '<span class="flex h-full items-center justify-center text-[12px] text-ink/40">Фото скоро</span>')
     return f'''<article class="p-card reveal group flex flex-col overflow-hidden rounded-2xl bg-white" data-name="{e(p['name'].lower())}" data-price="{p['price']}" data-cats="{' '.join(map(str, p['all_cats']))}" data-order="{i}">
-  <a href="{root}product/{p['slug']}/" class="block aspect-square overflow-hidden bg-white">{pic}</a>
+  <a href="{root}product/{p['slug']}/" class="block aspect-[4/3] overflow-hidden bg-sand-200">{pic}</a>
   <div class="flex flex-1 flex-col border-t border-ink/5 p-4">
-    <p class="line-clamp-1 text-[11px] font-semibold text-leaf">{e(cat)}</p>
+    <p class="line-clamp-1 text-[11px] font-semibold text-leaf">{e(cat) or "&nbsp;"}</p>
     <h3 class="mt-1 line-clamp-2 min-h-[2.6em] text-[14px] font-semibold leading-snug"><a href="{root}product/{p['slug']}/" class="hover:text-leaf transition-colors">{e(p['name'])}</a></h3>
     <div class="mt-auto flex items-center justify-between gap-2 pt-3">
       <b class="text-[16px]">{price(p['price'])}</b>
@@ -186,8 +186,9 @@ def catalog_page(root, cat=None):
         <label class="relative flex-1"><span class="sr-only">Поиск по каталогу</span>
           <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40"></i>
           <input data-search type="search" class="field !pl-10" placeholder="Поиск: одеяло, полотенце, бязь…"></label>
-        <label><span class="sr-only">Сортировка</span>
-          <select data-sort class="field cursor-pointer sm:w-56"><option value="order">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select></label>
+        <label class="relative"><span class="sr-only">Сортировка</span>
+          <i data-lucide="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50"></i>
+          <select data-sort class="field cursor-pointer appearance-none !pr-10 sm:w-56"><option value="order">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select></label>
       </div>
       <div data-grid class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4 min-[1600px]:grid-cols-4">
 {grid}
