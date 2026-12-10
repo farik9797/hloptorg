@@ -78,6 +78,7 @@
       const q = (search?.value || '').trim().toLowerCase();
       const m = sort?.value || 'order';
       const by = { order: (a, b) => a.dataset.order - b.dataset.order,
+                   new: (a, b) => b.dataset.id - a.dataset.id,  // новее = позже добавлен в каталог (больший id)
                    asc: (a, b) => a.dataset.price - b.dataset.price,
                    desc: (a, b) => b.dataset.price - a.dataset.price,
                    name: (a, b) => a.dataset.name.localeCompare(b.dataset.name, 'ru') }[m];
@@ -194,3 +195,13 @@
   badge();
   window.lucide?.createIcons();
 })();
+
+// Кнопки «Поделиться» в карточке товара
+document.querySelectorAll('[data-share]').forEach(b => {
+  const url = location.href.split(/[?#]/)[0], t = document.title;
+  if (b.dataset.share === 'wa') b.href = 'https://wa.me/?text=' + encodeURIComponent(t + ' ' + url);
+  if (b.dataset.share === 'tg') b.href = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(t);
+  if (b.dataset.share === 'copy') b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(url); b.querySelector('span').textContent = 'Ссылка скопирована'; } catch { prompt('Ссылка на товар:', url); }
+  });
+});

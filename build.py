@@ -146,7 +146,7 @@ def card(p, root, i=0):
     cat = CATS[top(p['cats'][0])]['name'] if p['cats'] else ''
     pic = (f'<img src="{img(p, root)}" alt="{e(p["name"])}" loading="lazy" class="h-full w-full object-cover">' if p['imgs']
            else '<span class="flex h-full items-center justify-center text-[12px] text-ink/40">Фото скоро</span>')
-    return f'''<article class="p-card reveal group flex flex-col overflow-hidden rounded-2xl bg-white" data-name="{e(p['name'].lower())}" data-price="{p['price']}" data-cats="{' '.join(map(str, p['all_cats']))}" data-order="{i}">
+    return f'''<article class="p-card reveal group flex flex-col overflow-hidden rounded-2xl bg-white" data-name="{e(p['name'].lower())}" data-price="{p['price']}" data-cats="{' '.join(map(str, p['all_cats']))}" data-order="{i}" data-id="{p['id']}">
   <a href="{root}product/{p['slug']}/" class="block aspect-[4/3] overflow-hidden bg-sand-200">{pic}</a>
   <div class="flex flex-1 flex-col border-t border-ink/5 p-4">
     <p class="line-clamp-1 text-[11px] font-semibold text-leaf">{e(cat) or "&nbsp;"}</p>
@@ -207,7 +207,7 @@ def catalog_page(root, cat=None):
           <input data-search type="search" class="field !pl-10" placeholder="Поиск: одеяло, полотенце, бязь…"></label>
         <label class="relative"><span class="sr-only">Сортировка</span>
           <i data-lucide="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50"></i>
-          <select data-sort class="field cursor-pointer appearance-none !pr-10 sm:w-56"><option value="order">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select></label>
+          <select data-sort class="field cursor-pointer appearance-none !pr-10 sm:w-56"><option value="order">По умолчанию</option><option value="new">Сначала новые</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select></label>
       </div>
       <h2 class="sr-only">Товары</h2>
       <div data-grid class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4 min-[1600px]:grid-cols-4">
@@ -271,6 +271,11 @@ def product_page(p):
         <a href="tel:{PHONE_T}" class="btn-lift inline-flex h-12 items-center gap-2 rounded-full border border-ink/20 px-6 text-[14px] font-bold hover:border-leaf hover:text-leaf"><i data-lucide="phone" class="h-4 w-4"></i>Заказать по телефону</a>
       </div>
       <button type="button" data-popup="price" class="link-arrow mt-4 inline-flex cursor-pointer items-center gap-2 text-[13px] font-bold text-pine hover:text-leaf transition-colors"><i data-lucide="file-text" class="h-4 w-4"></i>Запросить оптовый прайс <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+      <div class="mt-5 flex flex-wrap items-center gap-2 text-[12px] text-ink/60">Поделиться:
+        <a href="#" data-share="wa" target="_blank" rel="noopener" aria-label="Отправить в WhatsApp" class="flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-white hover:border-leaf"><img src="https://cdn.simpleicons.org/whatsapp/0f6e56" alt="" class="h-4 w-4"></a>
+        <a href="#" data-share="tg" target="_blank" rel="noopener" aria-label="Отправить в Telegram" class="flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 bg-white hover:border-leaf"><img src="https://cdn.simpleicons.org/telegram/0f6e56" alt="" class="h-4 w-4"></a>
+        <button type="button" data-share="copy" class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-ink/15 bg-white px-3 font-semibold text-ink hover:border-leaf"><i data-lucide="link" class="h-4 w-4 text-leaf"></i><span>Скопировать ссылку</span></button>
+      </div>
       <ul class="mt-8 grid gap-4 rounded-2xl bg-white p-5">{perks_html}</ul>
     </div>
   </div>
