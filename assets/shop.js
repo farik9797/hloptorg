@@ -66,6 +66,8 @@
     const count = document.querySelector('[data-count]');
     const empty = document.querySelector('[data-empty]');
     const pager = document.querySelector('[data-pager]');
+    const pmin = document.querySelector('[data-price-min]'), pmax = document.querySelector('[data-price-max]');
+    const preset = document.querySelector('[data-price-reset]');
     // 2 колонки на телефоне — 16, 3–4 колонки — 24: ряды всегда полные
     const mq = matchMedia('(min-width: 768px)');
     let PER = mq.matches ? 24 : 16;
@@ -82,7 +84,9 @@
                    asc: (a, b) => a.dataset.price - b.dataset.price,
                    desc: (a, b) => b.dataset.price - a.dataset.price,
                    name: (a, b) => a.dataset.name.localeCompare(b.dataset.name, 'ru') }[m];
-      const matched = cards.filter(c => (!q || c.dataset.name.includes(q)) && (chip === 'all' || c.dataset.cats.split(' ').includes(chip))).sort(by);
+      const lo = +pmin?.value || 0, hi = +pmax?.value || Infinity;
+      if (preset) preset.hidden = !(pmin?.value || pmax?.value);
+      const matched = cards.filter(c => (!q || c.dataset.name.includes(q)) && (chip === 'all' || c.dataset.cats.split(' ').includes(chip)) && +c.dataset.price >= lo && +c.dataset.price <= hi).sort(by);
       const pages = Math.max(1, Math.ceil(matched.length / PER));
       page = Math.min(page, pages);
       const onPage = new Set(matched.slice((page - 1) * PER, page * PER));
@@ -123,6 +127,8 @@
     });
     search?.addEventListener('input', () => { page = 1; apply(); });
     sort?.addEventListener('change', () => { page = 1; apply(); });
+    [pmin, pmax].forEach(f => f?.addEventListener('input', () => { page = 1; apply(); }));
+    preset?.addEventListener('click', () => { pmin.value = pmax.value = ''; page = 1; apply(); });
     document.querySelectorAll('[data-chip]').forEach(b => b.addEventListener('click', () => {
       chip = b.dataset.chip; page = 1;
       document.querySelectorAll('[data-chip]').forEach(x => x.setAttribute('aria-pressed', x === b));

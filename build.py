@@ -209,6 +209,14 @@ def catalog_page(root, cat=None):
           <i data-lucide="chevron-down" class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50"></i>
           <select data-sort class="field cursor-pointer appearance-none !pr-10 sm:w-56"><option value="order">По умолчанию</option><option value="new">Сначала новые</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="name">По названию</option></select></label>
       </div>
+      <fieldset class="-mt-2 mb-5 flex flex-wrap items-center gap-2 text-[13px]">
+        <legend class="sr-only">Цена</legend>
+        <span class="text-ink/60">Цена, ₸:</span>
+        <label><span class="sr-only">Цена от</span><input data-price-min type="number" inputmode="numeric" min="0" step="100" class="field !w-28 !py-2" placeholder="от"></label>
+        <span class="text-ink/40">—</span>
+        <label><span class="sr-only">Цена до</span><input data-price-max type="number" inputmode="numeric" min="0" step="100" class="field !w-28 !py-2" placeholder="до"></label>
+        <button type="button" data-price-reset hidden class="cursor-pointer px-2 py-2 font-semibold text-leaf hover:underline">Сбросить</button>
+      </fieldset>
       <h2 class="sr-only">Товары</h2>
       <div data-grid class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4 min-[1600px]:grid-cols-4">
 {grid}
@@ -354,8 +362,8 @@ KONTAKTY = f'''
       {tile('building-2', 'О компании', 'KAZSTROITEX INDUSTRIAL GROUP, на рынке с мая 2013 года', 'h2')}
     </div>
     <div class="reveal relative min-h-[420px] overflow-hidden rounded-2xl bg-white">
-      <!-- OpenStreetMap: простая метка по адресу, без карточки фирмы и рекламы -->
-      <iframe title="KAZSTROITEX на карте" src="https://www.openstreetmap.org/export/embed.html?bbox=76.857647%2C43.232070%2C76.869647%2C43.239070&amp;layer=mapnik&amp;marker=43.23557%2C76.863647" class="absolute inset-0 h-full w-full border-0" loading="lazy"></iframe>
+      <!-- Google Maps (бриф: Яндекс или Google). Виджет Яндекса показывает рекламу, поэтому Google -->
+      <iframe title="KAZSTROITEX на карте" src="https://maps.google.com/maps?q=43.23557,76.863647&amp;z=16&amp;hl=ru&amp;output=embed" class="absolute inset-0 h-full w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
   </div>'''
 
