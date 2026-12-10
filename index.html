@@ -39,6 +39,11 @@ tailwind.config = { theme: { extend: {
   .popup[open]::backdrop { animation:fadeIn .3s ease; }
   @keyframes popIn { from { opacity:0; transform:translateY(16px) scale(.97); } }
   @keyframes fadeIn { from { opacity:0; } }
+  /* стрелки «Полного цикла»: по очереди слева направо, как поток от сырья к заказчику */
+  @keyframes nudge { 0%,60%,100% { transform:translateX(0); } 30% { transform:translateX(4px); } }
+  .cycle-arrow { animation: nudge 1.8s ease-in-out infinite; }
+  li:nth-child(2) .cycle-arrow { animation-delay: .3s; } li:nth-child(3) .cycle-arrow { animation-delay: .6s; }
+  @media (prefers-reduced-motion: reduce) { .cycle-arrow { animation: none; } }
   html.popup-open { overflow:hidden; }
 .popup [hidden] { display:none !important; }
   .btn-lift { transition: background-color .25s, transform .25s, box-shadow .25s; }
@@ -58,10 +63,10 @@ tailwind.config = { theme: { extend: {
 <body class="font-sans text-ink bg-sand">
 
 <!-- HERO -->
-<section class="relative overflow-hidden bg-[#0c1f1a] text-white">
-  <video src="img/hero.mp4?v=2" poster="img/hero-poster.webp?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true" class="hero-media absolute inset-y-0 right-0 h-full w-full md:w-[62%] object-cover object-[55%_center]"></video>
-  <div class="absolute inset-0 bg-[linear-gradient(90deg,#0c1f1a_0%,#0c1f1a_38%,rgba(12,31,26,.7)_46%,rgba(12,31,26,0)_62%)]"></div>
-  <div class="absolute inset-0 bg-[#0c1f1a]/70 md:hidden"></div>
+<section class="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#0c1f1a] text-white">
+  <video src="img/hero.mp4?v=2" poster="img/hero-poster.webp?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true" class="hero-media absolute inset-0 h-full w-full object-cover object-[60%_center]"></video>
+  <div class="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(12,31,26,.92)_0%,rgba(12,31,26,.75)_32%,rgba(12,31,26,.15)_65%,rgba(12,31,26,0)_100%)] md:block"></div>
+  <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,31,26,.55)_0%,rgba(12,31,26,.75)_55%,rgba(12,31,26,.9)_100%)] md:hidden"></div>
   <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/45 to-transparent"></div>
   <!-- размытый лист на переднем плане, как в макете -->
   <div class="pointer-events-none absolute -left-24 bottom-[-120px] h-[360px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(16,112,88,.55),rgba(16,112,88,0))] blur-2xl"></div>
@@ -113,7 +118,7 @@ tailwind.config = { theme: { extend: {
     </div>
   </header>
 
-  <div class="relative z-10 mx-auto max-w-[1200px] px-6 pb-14 pt-10 lg:px-16 lg:pb-12 lg:pt-14">
+  <div class="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center px-6 pb-16 pt-10 lg:px-16 lg:pb-24">
     <h1 class="max-w-[440px] text-[34px] font-bold leading-[1.12] tracking-tight sm:text-[44px]">От хлопкового волокна до готового изделия</h1>
     <p class="mt-7 max-w-[380px] text-[15px] leading-relaxed text-white/90">Шьём и поставляем текстиль для гостиниц, медицинских и детских учреждений, компаний и дома</p>
     <div class="mt-8 flex flex-wrap gap-3">
@@ -209,21 +214,14 @@ tailwind.config = { theme: { extend: {
   </div>
 </section>
 
-<!-- БАННЕР -->
-<section class="relative overflow-hidden bg-pine-700 text-white">
-  <div class="grid lg:grid-cols-[52%_1fr]">
-    <div class="relative min-h-[240px] overflow-hidden">
-      <img src="img/towels-wide.webp?v=6" alt="Стопка белых махровых полотенец и хлопок" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
-      <div class="absolute inset-y-0 right-0 hidden w-24 bg-gradient-to-r from-transparent to-pine-700 lg:block"></div>
-    </div>
-    <div class="relative px-6 py-12 lg:px-6 lg:py-10">
-      <!-- тонкие декоративные дуги, как в макете -->
-      <span class="pointer-events-none absolute -right-40 top-6 h-[340px] w-[620px] rounded-[50%] border border-white/10 rotate-[-12deg]"></span>
-      <span class="pointer-events-none absolute -right-52 top-16 h-[340px] w-[620px] rounded-[50%] border border-white/[.07] rotate-[-12deg]"></span>
-      <h2 class="relative max-w-[280px] text-[26px] font-bold leading-[1.2] tracking-tight">Комфорт в каждой детали</h2>
-      <p class="relative mt-4 max-w-[240px] text-[13px] leading-relaxed text-white/90">Качественный текстиль для вашего дома, бизнеса и гостей</p>
-      <a href="catalog/" class="link-arrow relative mt-7 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[12px] font-bold text-ink hover:bg-sand transition-colors">Перейти к покупкам <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-    </div>
+<!-- БАННЕР: фото на весь экран -->
+<section class="relative flex min-h-[85svh] items-end overflow-hidden bg-pine-700 text-white">
+  <img src="img/towels-wide.webp?v=6" alt="Стопка белых махровых полотенец и хлопок" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+  <div class="absolute inset-0 bg-gradient-to-t from-pine-900/90 via-pine-900/35 to-transparent"></div>
+  <div class="relative mx-auto w-full max-w-[1200px] px-6 pb-14 lg:px-12 lg:pb-20">
+    <h2 class="max-w-[520px] text-[30px] font-bold leading-[1.12] tracking-tight sm:text-[44px]">Комфорт в каждой детали</h2>
+    <p class="mt-4 max-w-[380px] text-[15px] leading-relaxed text-white/90">Качественный текстиль для вашего дома, бизнеса и гостей</p>
+    <a href="catalog/" class="link-arrow mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[13px] font-bold text-ink hover:bg-sand transition-colors">Перейти к покупкам <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
   </div>
 </section>
 
@@ -232,27 +230,27 @@ tailwind.config = { theme: { extend: {
   <div class="mx-auto max-w-[1200px] px-6 py-12 lg:px-12">
     <p class="flex items-center gap-3 text-[12px] font-semibold text-leaf"><span class="h-px w-7 bg-leaf"></span>Полный цикл</p>
     <h2 class="mt-4 max-w-[520px] text-[26px] font-bold leading-[1.18] tracking-tight">От своего поля до поставки заказчику</h2>
-    <ol class="-mx-6 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-11">
+    <ol class="-mx-6 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-6">
       <li class="relative flex w-[80%] shrink-0 snap-start scroll-ml-6 flex-col rounded-2xl bg-white sm:w-auto">
         <div class="aspect-[4/3] overflow-hidden rounded-t-2xl"><img src="img/cotton.webp?v=5" alt="Хлопок" class="h-full w-full object-cover" loading="lazy"></div>
         <div class="p-6"><span class="text-[13px] font-bold text-leaf">01</span>
           <h3 class="mt-2 text-[18px] font-bold">Сырьё</h3>
           <p class="mt-2 text-[13px] leading-relaxed text-ink/75">Хлопок растёт на наших полях на юге Казахстана. Качество ткани начинаем контролировать с волокна.</p></div>
-        <span class="absolute -right-[22px] top-[30%] z-10 hidden h-9 w-9 items-center justify-center rounded-full bg-sand text-leaf lg:flex" aria-hidden="true"><i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+        <span class="absolute -right-[30px] top-[30%] z-10 hidden h-9 w-9 items-center justify-center rounded-full bg-sand text-leaf shadow-sm lg:flex" aria-hidden="true"><i data-lucide="arrow-right" class="cycle-arrow h-4 w-4"></i></span>
       </li>
       <li class="relative flex w-[80%] shrink-0 snap-start scroll-ml-6 flex-col rounded-2xl bg-white sm:w-auto">
         <div class="aspect-[4/3] overflow-hidden rounded-t-2xl"><img src="img/factory.webp?v=5" alt="Цех KAZSTROITEX в Алматы" class="h-full w-full object-cover" loading="lazy"></div>
         <div class="p-6"><span class="text-[13px] font-bold text-leaf">02</span>
           <h3 class="mt-2 text-[18px] font-bold">Производство</h3>
           <p class="mt-2 text-[13px] leading-relaxed text-ink/75">Цех в Алматы площадью 600&nbsp;м², оборудование из Японии. Шьём партии любого объёма.</p></div>
-        <span class="absolute -right-[22px] top-[30%] z-10 hidden h-9 w-9 items-center justify-center rounded-full bg-sand text-leaf lg:flex" aria-hidden="true"><i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+        <span class="absolute -right-[30px] top-[30%] z-10 hidden h-9 w-9 items-center justify-center rounded-full bg-sand text-leaf shadow-sm lg:flex" aria-hidden="true"><i data-lucide="arrow-right" class="cycle-arrow h-4 w-4"></i></span>
       </li>
       <li class="relative flex w-[80%] shrink-0 snap-start scroll-ml-6 flex-col rounded-2xl bg-white sm:w-auto">
         <div class="aspect-[4/3] overflow-hidden rounded-t-2xl"><img src="img/cat-bedding.webp?v=5" alt="Постельное бельё KAZSTROITEX" class="h-full w-full object-cover" loading="lazy"></div>
         <div class="p-6"><span class="text-[13px] font-bold text-leaf">03</span>
           <h3 class="mt-2 text-[18px] font-bold">Готовая продукция</h3>
           <p class="mt-2 text-[13px] leading-relaxed text-ink/75">Бельё, одеяла, подушки, матрасы и полотенца для гостиниц, больниц, детских садов и дома.</p></div>
-        <span class="absolute -right-[22px] top-[30%] z-10 hidden h-9 w-9 items-center justify-center rounded-full bg-sand text-leaf lg:flex" aria-hidden="true"><i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+        <span class="absolute -right-[30px] top-[30%] z-10 hidden h-9 w-9 items-center justify-center rounded-full bg-sand text-leaf shadow-sm lg:flex" aria-hidden="true"><i data-lucide="arrow-right" class="cycle-arrow h-4 w-4"></i></span>
       </li>
       <li class="relative flex w-[80%] shrink-0 snap-start scroll-ml-6 flex-col rounded-2xl bg-white sm:w-auto">
         <div class="aspect-[4/3] overflow-hidden rounded-t-2xl"><img src="img/cat-towels.webp?v=5" alt="Полотенца KAZSTROITEX для гостиниц" class="h-full w-full object-cover" loading="lazy"></div>
