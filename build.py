@@ -110,11 +110,11 @@ def footer(root):
     links = ''.join(f'<a href="{u}" class="hover:text-white/70 transition-colors">{t}</a>' for t, u in nav_links(root))
     return f'''<footer class="bg-pine-900 text-white">
   <div class="mx-auto max-w-[1200px] px-6 lg:px-10">
-    <div class="flex flex-wrap items-center gap-x-10 gap-y-6 py-7 xl:flex-nowrap">
+    <div class="flex flex-wrap items-center gap-x-10 gap-y-6 py-7 xl:flex-nowrap xl:gap-x-8">
       <a href="{root}" class="flex items-center gap-2.5" aria-label="KAZSTROITEX — на главную">
         <img src="{root}img/logo-light.png?v=2" alt="KazStroiTex — KAZSTROITEX INDUSTRIAL GROUP" width="841" height="240" class="h-10 w-auto">
       </a>
-      <nav class="flex flex-wrap gap-6 text-[12px] font-semibold xl:ml-8">{links}</nav>
+      <nav class="flex flex-wrap gap-x-6 gap-y-3 text-[12px] font-semibold xl:shrink-0 xl:flex-nowrap xl:gap-x-5 xl:whitespace-nowrap">{links}</nav>
       <div class="xl:ml-auto text-[12px] xl:text-right xl:whitespace-nowrap">
         <a href="tel:{PHONE_T}" class="inline-flex items-center gap-2 font-semibold hover:text-white/75 transition-colors"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
         <p class="mt-1.5 text-[11px] text-white/75">{ADDR}</p>
