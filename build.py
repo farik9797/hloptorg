@@ -344,22 +344,37 @@ def info_page(slug, title, desc, body):
 def tile(ic, t, s, h='h3'):
     return f'<div class="reveal flex gap-4 rounded-2xl bg-white p-5 md:block md:p-6"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 text-leaf"><i data-lucide="{ic}" class="h-5 w-5 stroke-[1.5]"></i></span><div><{h} class="text-[16px] font-bold md:mt-4">{t}</{h}><p class="mt-1.5 text-[13px] leading-relaxed text-ink/75 md:mt-2">{s}</p></div></div>'
 
+def point(ic, t, s):
+    # пункт без карточки: линия сверху, иконка в строку с заголовком
+    return f'<div class="reveal border-t border-ink/15 pt-5"><div class="flex items-center gap-3"><i data-lucide="{ic}" class="h-5 w-5 shrink-0 stroke-[1.5] text-leaf"></i><h3 class="text-[16px] font-bold">{t}</h3></div><p class="mt-2 text-[14px] leading-relaxed text-ink/75">{s}</p></div>'
+
+def row(ic, t, s):
+    # строка внутри общей белой панели: на компьютере колонки через вертикальную линию
+    return f'<div class="reveal flex gap-4 border-t border-ink/10 p-6 first:border-t-0 lg:block lg:border-l lg:border-t-0 lg:first:border-l-0"><i data-lucide="{ic}" class="mt-0.5 h-5 w-5 shrink-0 stroke-[1.5] text-leaf"></i><div><h3 class="text-[16px] font-bold lg:mt-4">{t}</h3><p class="mt-1.5 text-[13px] leading-relaxed text-ink/75">{s}</p></div></div>'
+
+def prod(img, t, s):
+    return f'<div class="reveal flex overflow-hidden rounded-2xl bg-white sm:block"><img src="../img/{img}" alt="" loading="lazy" class="w-28 shrink-0 object-cover sm:aspect-[4/3] sm:w-full"><div class="p-4 sm:p-5"><h3 class="text-[16px] font-bold">{t}</h3><p class="mt-1.5 text-[13px] leading-relaxed text-ink/75">{s}</p></div></div>'
+
 DOSTAVKA = f'''
   <p class="mt-4 max-w-[640px] rounded-xl bg-leaf/10 px-5 py-4 text-[14px] font-semibold text-pine">Бесплатная доставка по Алматы (ТК и курьер) — для оптовых покупателей.</p>
-  <h2 class="mt-10 text-[22px] font-bold tracking-tight">Способы доставки</h2>
-  <p class="mt-2 text-[14px] text-ink/70">Доставляем по всему Казахстану.</p>
-  <div class="mt-5 grid gap-4 md:grid-cols-3">
-    {tile('truck', 'Транспортной компанией', 'Любая транспортная компания на выбор заказчика. Стоимость — по прейскуранту транспортной компании.')}
-    {tile('store', 'Самовывоз', 'С понедельника по пятницу, с 9:00 до 18:00. Пожалуйста, предупредите по телефону за полчаса до приезда.')}
-    {tile('map-pin', 'Курьером', 'По адресу из заявки. Перед приездом сотрудник предупредит звонком.')}
-  </div>
-  <h2 class="mt-12 text-[22px] font-bold tracking-tight">Оплата</h2>
-  <div class="mt-5 grid gap-4 md:grid-cols-3">
-    {tile('landmark', 'Безналичный расчёт', 'Компания принимает оплату только по безналу. Условия для физических лиц уточняйте у менеджера.')}
-  </div>
-  <div class="mt-12 flex flex-wrap items-center gap-4 rounded-2xl bg-pine-700 p-6 text-white sm:p-8">
-    <p class="w-full text-[18px] font-bold sm:w-auto sm:flex-1">Рассчитаем доставку и выставим счёт</p>
-    <a href="tel:{PHONE_T}" class="btn-lift inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-bold text-ink"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
+  <div class="mt-10 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+    <section>
+      <h2 class="text-[22px] font-bold tracking-tight">Способы доставки</h2>
+      <p class="mt-2 text-[14px] text-ink/70">Доставляем по всему Казахстану.</p>
+      <div class="mt-5 divide-y divide-ink/10 rounded-2xl bg-white">
+        {''.join(f'<div class="reveal flex gap-4 p-6"><i data-lucide="{ic}" class="mt-0.5 h-5 w-5 shrink-0 stroke-[1.5] text-leaf"></i><div><h3 class="text-[16px] font-bold">{t}</h3><p class="mt-1.5 text-[13px] leading-relaxed text-ink/75">{s}</p></div></div>' for ic, t, s in [
+          ('truck', 'Транспортной компанией', 'Любая транспортная компания на выбор заказчика. Стоимость — по прейскуранту транспортной компании.'),
+          ('store', 'Самовывоз', 'С понедельника по пятницу, с 9:00 до 18:00. Пожалуйста, предупредите по телефону за полчаса до приезда.'),
+          ('map-pin', 'Курьером', 'По адресу из заявки. Перед приездом сотрудник предупредит звонком.')])}
+      </div>
+    </section>
+    <section class="reveal flex flex-col rounded-2xl bg-pine-700 p-6 text-white sm:p-8 lg:mt-[76px]">
+      <i data-lucide="landmark" class="h-6 w-6 stroke-[1.5] text-white/80"></i>
+      <h2 class="mt-4 text-[22px] font-bold tracking-tight">Оплата по безналу</h2>
+      <p class="mt-2 text-[14px] leading-relaxed text-white/80">Компания принимает оплату только по безналичному расчёту. Условия для физических лиц уточняйте у менеджера.</p>
+      <p class="mt-6 border-t border-white/15 pt-6 text-[16px] font-bold lg:mt-auto">Рассчитаем доставку и выставим счёт</p>
+      <a href="tel:{PHONE_T}" class="btn-lift mt-4 inline-flex items-center gap-2 self-start rounded-full bg-white px-6 py-3 text-[13px] font-bold text-ink"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
+    </section>
   </div>'''
 
 KONTAKTY = f'''
@@ -415,20 +430,20 @@ O_KOMPANII = f"""
   </div>
   {banner('cotton.webp?v=5', 'Хлопок')}
   <h2 class="mt-12 text-[22px] font-bold tracking-tight">Что производим</h2>
-  <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-    {tile('bed-double', 'Для гостиниц', 'Постельное бельё, наматрасники, махровые изделия, одеяла, подушки, покрывала.')}
-    {tile('house', 'Для дома', 'Одеяла, подушки, матрасы, постельное бельё, покрывала и пледы.')}
-    {tile('layers', 'Технические ткани', 'Марля, бязь, набивные и отбелённые ткани, вафельное и нетканое полотно, технические салфетки.')}
-    {tile('package', 'Другое', 'Вата хлопковая, корпе с казахским орнаментом, наперники, шпагаты и нити, брезентовый полог, мешки, полиэтиленовая плёнка.')}
+  <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {prod('aud-hotel.webp?v=1', 'Для гостиниц', 'Постельное бельё, наматрасники, махровые изделия, одеяла, подушки, покрывала.')}
+    {prod('aud-home.webp?v=1', 'Для дома', 'Одеяла, подушки, матрасы, постельное бельё, покрывала и пледы.')}
+    {prod('production.webp?v=1', 'Технические ткани', 'Марля, бязь, набивные и отбелённые ткани, вафельное и нетканое полотно, технические салфетки.')}
+    {prod('cat-mattress.webp?v=5', 'Другое', 'Вата хлопковая, корпе с казахским орнаментом, наперники, шпагаты и нити, брезентовый полог, мешки, полиэтиленовая плёнка.')}
   </div>
   <h2 class="mt-12 text-[22px] font-bold tracking-tight">Почему выбирают KAZSTROITEX</h2>
-  <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-    {tile('package-check', 'Поставка под ключ', 'От подбора ткани и пошива до комплектации и доставки готовой партии.')}
-    {tile('shield-check', 'Контроль качества', 'Следим за тканью и пошивом, сверяем изделие с требованиями заказчика.')}
-    {tile('ruler', 'Под ваш объект', 'Учитываем объём партии и технические требования к каждому изделию.')}
-    {tile('calendar-check', 'Сроки по договору', 'Соблюдаем договорённости и рассчитываем на долгую работу с партнёрами.')}
-    {tile('landmark', 'B2B и госзакупки', 'Знаем требования корпоративных клиентов и участников государственных закупок.')}
-    {tile('map-pin', 'Казахстанская компания', 'Производим в Казахстане и работаем на внутренний рынок.')}
+  <div class="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+    {point('package-check', 'Поставка под ключ', 'От подбора ткани и пошива до комплектации и доставки готовой партии.')}
+    {point('shield-check', 'Контроль качества', 'Следим за тканью и пошивом, сверяем изделие с требованиями заказчика.')}
+    {point('ruler', 'Под ваш объект', 'Учитываем объём партии и технические требования к каждому изделию.')}
+    {point('calendar-check', 'Сроки по договору', 'Соблюдаем договорённости и рассчитываем на долгую работу с партнёрами.')}
+    {point('landmark', 'B2B и госзакупки', 'Знаем требования корпоративных клиентов и участников государственных закупок.')}
+    {point('map-pin', 'Казахстанская компания', 'Производим в Казахстане и работаем на внутренний рынок.')}
   </div>
   {cta('Подберём текстиль под ваш объект')}"""
 
@@ -448,7 +463,7 @@ PROIZVODSTVO = f"""
   {cta('Сошьём партию под ваш заказ')}"""
 
 def aud(img, t, s, href):
-    return f"""<a href="{href}" class="p-card reveal group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl text-white">
+    return f"""<a href="{href}" class="p-card reveal group relative flex min-h-[240px] flex-col sm:min-h-[340px] justify-end overflow-hidden rounded-2xl text-white">
       <img src="../img/{img}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
       <span class="absolute inset-0 bg-gradient-to-t from-pine-900/95 via-pine-900/45 to-transparent"></span>
       <span class="relative p-6"><span class="text-[18px] font-bold">{t}</span>
@@ -456,7 +471,7 @@ def aud(img, t, s, href):
         <span class="link-arrow mt-4 inline-flex items-center gap-2 text-[13px] font-semibold">В каталог <i data-lucide="arrow-right" class="h-4 w-4"></i></span></span></a>"""
 
 def step(n, t, s):
-    return f'<li class="reveal relative rounded-2xl bg-white p-6"><span class="text-[13px] font-bold text-leaf">0{n}</span><h3 class="mt-3 text-[16px] font-bold">{t}</h3><p class="mt-2 text-[13px] leading-relaxed text-ink/75">{s}</p></li>'
+    return f'<li class="reveal relative border-l-2 border-leaf/30 pb-2 pl-6 md:border-l-0 md:border-t-2 md:pl-0 md:pt-6"><span class="text-[40px] font-extrabold leading-none tracking-tight text-leaf">{n}</span><h3 class="mt-3 text-[17px] font-bold">{t}</h3><p class="mt-2 text-[14px] leading-relaxed text-ink/75">{s}</p></li>'
 
 def partneram_page():
     root = '../'
@@ -495,17 +510,17 @@ def partneram_page():
 
   <section class="pt-16">
     <h2 class="text-[26px] font-bold tracking-tight sm:text-[30px]">Условия</h2>
-    <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      {tile('truck', 'Бесплатно по Алматы', 'Оптовые заказы по городу возим бесплатно: транспортной компанией или курьером.')}
-      {tile('map', 'Весь Казахстан', 'В регионы отправляем любой транспортной компанией на ваш выбор, по её тарифу.')}
-      {tile('landmark', 'Безналичный расчёт', 'Работаем по безналу, выставляем счёт на юрлицо или ИП.')}
-      {tile('factory', 'Своё производство', 'Шьём в Алматы из собственного хлопка, поэтому берём заказы любого объёма.')}
+    <div class="mt-6 grid overflow-hidden rounded-2xl bg-white lg:grid-cols-4">
+      {row('truck', 'Бесплатно по Алматы', 'Оптовые заказы по городу возим бесплатно: транспортной компанией или курьером.')}
+      {row('map', 'Весь Казахстан', 'В регионы отправляем любой транспортной компанией на ваш выбор, по её тарифу.')}
+      {row('landmark', 'Безналичный расчёт', 'Работаем по безналу, выставляем счёт на юрлицо или ИП.')}
+      {row('factory', 'Своё производство', 'Шьём в Алматы из собственного хлопка, поэтому берём заказы любого объёма.')}
     </div>
   </section>
 
   <section class="pt-16">
     <h2 class="text-[26px] font-bold tracking-tight sm:text-[30px]">Как начать работу</h2>
-    <ol class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <ol class="mt-8 grid gap-8 md:grid-cols-2 md:gap-x-8 md:gap-y-10 lg:grid-cols-4">
       {step(1, 'Заявка', 'Оставьте заявку ниже или позвоните. Напишите, что нужно и в каком количестве.')}
       {step(2, 'Прайс и расчёт', 'Менеджер пришлёт прайс и посчитает партию с доставкой.')}
       {step(3, 'Счёт', 'Выставим счёт на вашу компанию, оплата по безналу.')}
