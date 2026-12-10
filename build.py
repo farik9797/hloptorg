@@ -27,7 +27,7 @@ def tree_ids(cid):  # категория + все её потомки
 
 def price(n): return f'{n:,}'.replace(',', ' ') + ' ₸'
 
-IMG_V = '2'  # 10.12.2026: снят водяной знак kht.kz — новая версия фото против кеша
+IMG_V = '3'  # 10.12.2026: водяной знак kht.kz снят со всех фото — версия против кеша
 def img(p, root): return f'{root}img/p/{p["imgs"][0]}.webp?v={IMG_V}' if p['imgs'] else ''
 
 for p in PRODS:
