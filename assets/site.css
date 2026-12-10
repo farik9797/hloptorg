@@ -26,7 +26,6 @@ html.lenis, html.lenis body { height: auto; }
 /* макет рассчитан на ~1280px: на широких экранах масштабируем страницу пропорционально (как на главной) */
 @media (min-width: 1440px) { body { zoom: 1.125; } }
 @media (min-width: 1600px) { body { zoom: 1.25; } }
-@media (min-width: 1800px) { body { zoom: 1.4; } }
 @media (min-width: 2200px) { body { zoom: 1.7; } }
 @media (min-width: 2800px) { body { zoom: 2.1; } }
 .popup { padding:0; border:0; background:transparent; max-width:none; max-height:none; margin:auto; overflow:visible; }
