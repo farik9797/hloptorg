@@ -91,15 +91,17 @@ tailwind.config = { theme: { extend: {
   <div class="pointer-events-none absolute -left-24 bottom-[-120px] h-[360px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(16,112,88,.55),rgba(16,112,88,0))] blur-2xl"></div>
 
   <header class="relative z-20">
-    <div class="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-6 lg:gap-5 lg:px-16">
+    <div class="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-6 lg:gap-5 lg:px-16 xl:gap-4 xl:px-6">
       <a href="#" class="flex items-center gap-2.5 shrink-0" aria-label="KAZSTROITEX — на главную">
         <img src="img/logo-light.png?v=2" alt="KazStroiTex — KAZSTROITEX INDUSTRIAL GROUP" width="841" height="240" class="h-10 w-auto">
       </a>
-      <nav class="ml-4 hidden xl:flex items-center gap-5 whitespace-nowrap text-[13px] font-semibold">
+      <nav class="hidden xl:flex items-center gap-4 whitespace-nowrap text-[13px] font-semibold">
+        <a href="./" class="hover:text-white/70 transition-colors">Главная</a>
         <a href="o-kompanii/" class="hover:text-white/70 transition-colors">О компании</a>
         <a href="catalog/" class="hover:text-white/70 transition-colors">Каталог</a>
-        <a href="proizvodstvo/" class="hover:text-white/70 transition-colors">Производство</a>
         <a href="partneram/" class="hover:text-white/70 transition-colors">Решения для бизнеса</a>
+        <a href="proizvodstvo/" class="hover:text-white/70 transition-colors">Производство</a>
+        <a href="dostavka/" class="hover:text-white/70 transition-colors">Оплата и доставка</a>
         <a href="kontakty/" class="hover:text-white/70 transition-colors">Контакты</a>
       </nav>
       <details class="relative ml-auto">
@@ -109,8 +111,8 @@ tailwind.config = { theme: { extend: {
         <button class="cursor-pointer rounded-xl bg-pine-700 px-4 text-[13px] font-bold text-white hover:bg-leaf">Найти</button>
       </form>
     </details>
-      <a href="tel:+77715105026" class="hidden md:flex items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors">
-        <i data-lucide="phone" class="h-4 w-4"></i>+7 (771) 510-50-26
+      <a href="tel:+77715105026" title="+7 (771) 510-50-26" aria-label="Позвонить: +7 (771) 510-50-26" class="hidden md:flex items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors">
+        <i data-lucide="phone" class="h-4 w-4"></i><span class="xl:sr-only">+7 (771) 510-50-26</span>
       </a>
       <a href="#contacts" data-popup="call" class="md:ml-4 hidden sm:inline-block whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[12px] font-bold text-ink hover:bg-sand transition-colors">Обратный звонок</a>
       <a href="cart/" class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors" aria-label="Корзина">
@@ -122,10 +124,12 @@ tailwind.config = { theme: { extend: {
           <i data-lucide="menu" class="h-5 w-5 group-open:hidden"></i><i data-lucide="x" class="hidden h-5 w-5 group-open:block"></i>
         </summary>
         <nav class="absolute inset-x-4 top-[84px] flex flex-col rounded-2xl bg-pine-900/95 p-3 text-[15px] font-semibold shadow-2xl backdrop-blur" onclick="if(event.target.closest('a'))this.parentElement.open=false">
+          <a href="./" class="rounded-lg px-4 py-3 hover:bg-white/10">Главная</a>
           <a href="o-kompanii/" class="rounded-lg px-4 py-3 hover:bg-white/10">О компании</a>
           <a href="catalog/" class="rounded-lg px-4 py-3 hover:bg-white/10">Каталог</a>
-          <a href="proizvodstvo/" class="rounded-lg px-4 py-3 hover:bg-white/10">Производство</a>
           <a href="partneram/" class="rounded-lg px-4 py-3 hover:bg-white/10">Решения для бизнеса</a>
+          <a href="proizvodstvo/" class="rounded-lg px-4 py-3 hover:bg-white/10">Производство</a>
+          <a href="dostavka/" class="rounded-lg px-4 py-3 hover:bg-white/10">Оплата и доставка</a>
           <a href="kontakty/" class="rounded-lg px-4 py-3 hover:bg-white/10">Контакты</a>
           <a href="tel:+77715105026" class="mt-2 flex items-center gap-2 rounded-lg border-t border-white/10 px-4 py-3"><i data-lucide="phone" class="h-4 w-4"></i>+7 (771) 510-50-26</a>
           <a href="#contacts" data-popup="call" class="mx-1 mb-1 rounded-full bg-white px-5 py-3 text-center text-[13px] font-bold text-ink">Обратный звонок</a>
@@ -375,10 +379,12 @@ tailwind.config = { theme: { extend: {
         <img src="img/logo-light.png?v=2" alt="KazStroiTex — KAZSTROITEX INDUSTRIAL GROUP" width="841" height="240" class="h-10 w-auto">
       </a>
       <nav class="flex flex-wrap gap-x-6 gap-y-3 text-[12px] font-semibold xl:shrink-0 xl:flex-nowrap xl:gap-x-5 xl:whitespace-nowrap">
+        <a href="./" class="hover:text-white/70 transition-colors">Главная</a>
         <a href="o-kompanii/" class="hover:text-white/70 transition-colors">О компании</a>
         <a href="catalog/" class="hover:text-white/70 transition-colors">Каталог</a>
-        <a href="proizvodstvo/" class="hover:text-white/70 transition-colors">Производство</a>
         <a href="partneram/" class="hover:text-white/70 transition-colors">Решения для бизнеса</a>
+        <a href="proizvodstvo/" class="hover:text-white/70 transition-colors">Производство</a>
+        <a href="dostavka/" class="hover:text-white/70 transition-colors">Оплата и доставка</a>
         <a href="kontakty/" class="hover:text-white/70 transition-colors">Контакты</a>
       </nav>
       <div class="flex gap-2.5 xl:ml-auto">

@@ -62,9 +62,10 @@ def head(title, desc, root, extra=''):
 '''
 
 def nav_links(root):
-    # пункты как в макете; «Доставка и оплата» — в футере
-    return [('О компании', f'{root}o-kompanii/'), ('Каталог', f'{root}catalog/'), ('Производство', f'{root}proizvodstvo/'),
-            ('Решения для бизнеса', f'{root}partneram/'), ('Контакты', f'{root}kontakty/')]
+    # разделы и порядок — по брифу клиента; корзина — иконкой в шапке
+    return [('Главная', root or './'), ('О компании', f'{root}o-kompanii/'), ('Каталог', f'{root}catalog/'),
+            ('Решения для бизнеса', f'{root}partneram/'), ('Производство', f'{root}proizvodstvo/'),
+            ('Оплата и доставка', f'{root}dostavka/'), ('Контакты', f'{root}kontakty/')]
 
 def search_box(root):
     # поиск по сайту = поиск по каталогу: форма уходит на /catalog/?q=, там shop.js подставляет запрос
@@ -80,13 +81,13 @@ def header(root, active=''):
     links = ''.join(f'<a href="{u}" class="{"text-white" if t == active else "text-white/85"} hover:text-white transition-colors">{t}</a>' for t, u in nav_links(root))
     mob = ''.join(f'<a href="{u}" class="rounded-lg px-4 py-3 hover:bg-white/10">{t}</a>' for t, u in nav_links(root))
     return f'''<header class="relative z-30 bg-pine-900 text-white">
-  <div class="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-4 lg:gap-5 lg:px-12">
+  <div class="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-4 lg:gap-5 lg:px-12 xl:gap-4 xl:px-6">
     <a href="{root}" class="flex shrink-0 items-center gap-2.5" aria-label="KAZSTROITEX — на главную">
       <img src="{root}img/logo-light.png?v=2" alt="KazStroiTex — KAZSTROITEX INDUSTRIAL GROUP" width="841" height="240" class="h-10 w-auto">
     </a>
-    <nav class="ml-2 hidden items-center gap-5 whitespace-nowrap text-[13px] font-semibold xl:flex">{links}</nav>
+    <nav class="hidden items-center gap-4 whitespace-nowrap text-[13px] font-semibold xl:flex">{links}</nav>
     {search_box(root)}
-    <a href="tel:{PHONE_T}" class="hidden items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors md:flex"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
+    <a href="tel:{PHONE_T}" title="{PHONE}" aria-label="Позвонить: {PHONE}" class="hidden items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors md:flex"><i data-lucide="phone" class="h-4 w-4"></i><span class="xl:sr-only">{PHONE}</span></a>
     <a href="{root}kontakty/" data-popup="call" class="hidden whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[12px] font-bold text-ink hover:bg-sand transition-colors lg:inline-block">Обратный звонок</a>
     <a href="{root}cart/" class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors md:ml-2" aria-label="Корзина">
       <i data-lucide="shopping-bag" class="h-[18px] w-[18px]"></i>
