@@ -335,8 +335,8 @@ KONTAKTY = f'''
       {tile('building-2', 'О компании', 'KAZSTROITEX INDUSTRIAL GROUP, на рынке с мая 2013 года', 'h2')}
     </div>
     <div class="reveal relative min-h-[420px] overflow-hidden rounded-2xl bg-white">
-      <!-- 2ГИС: карточка фирмы на карте, без рекламы (поисковый виджет Яндекса показывал рекламу) -->
-      <iframe title="KAZSTROITEX на карте 2ГИС" src="https://widgets.2gis.com/widget?type=firmsonmap&options=%7B%22pos%22%3A%7B%22lat%22%3A43.23557%2C%22lon%22%3A76.863647%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22almaty%22%7D%2C%22org%22%3A%2270000001040625718%22%7D" class="absolute inset-0 h-full w-full border-0" loading="lazy"></iframe>
+      <!-- OpenStreetMap: простая метка по адресу, без карточки фирмы и рекламы -->
+      <iframe title="KAZSTROITEX на карте" src="https://www.openstreetmap.org/export/embed.html?bbox=76.857647%2C43.232070%2C76.869647%2C43.239070&amp;layer=mapnik&amp;marker=43.23557%2C76.863647" class="absolute inset-0 h-full w-full border-0" loading="lazy"></iframe>
     </div>
   </div>'''
 
