@@ -65,8 +65,10 @@ tailwind.config = { theme: { extend: {
   /* слайдер первого экрана */
   .hero-bg { position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease; }
   .hero-bg.is-active { opacity:1; }
-  .hero-bg img { transform:scale(1.06); transition:transform 7s ease-out; }
-  .hero-bg.is-active img { transform:scale(1); }
+  /* плавное увеличение фото на 2-3 слайдах: свойство scale, а не transform — transform занят параллаксом GSAP */
+  /* !important: GSAP пишет в элемент inline scale:none */
+  .hero-bg img { scale:1 !important; transition-property:scale; transition-duration:0s; transition-delay:1.2s; }   /* сброс уже после того, как слайд погас */
+  .hero-bg.is-active img { scale:1.12 !important; transition-duration:6s; transition-delay:0s; transition-timing-function:cubic-bezier(.25,.1,.25,1); }
   .hero-slide { grid-area:1/1; opacity:0; visibility:hidden; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease, visibility 0s .7s; }
   .hero-slide.is-active { opacity:1; visibility:visible; transform:none; transition-delay:.25s,.25s,0s; }
   .hero-dot { position:relative; height:24px; width:40px; cursor:pointer; overflow:hidden; border-radius:4px; background:rgba(255,255,255,.3); padding:10px 0; background-clip:content-box; }
@@ -74,7 +76,7 @@ tailwind.config = { theme: { extend: {
   .hero-dot.is-active span { width:100%; }
   .hero-dots-play .hero-dot.is-active span { animation:heroProgress var(--hero-delay,4.5s) linear forwards; }
   @keyframes heroProgress { from { width:0; } to { width:100%; } }
-  @media (prefers-reduced-motion: reduce) { .hero-bg, .hero-bg img, .hero-slide { transition:none; } .hero-bg img { transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .hero-bg, .hero-bg img, .hero-slide { transition:none; } .hero-bg img { scale:1 !important; } }
 </style>
 </head>
 <body class="font-sans text-ink bg-sand">
