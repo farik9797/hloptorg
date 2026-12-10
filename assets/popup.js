@@ -1,8 +1,9 @@
-// Попапы-формы: кнопки с data-popup="call" (обратный звонок) или "price" (запрос прайса).
+// Попапы-формы: кнопки с data-popup="call" (обратный звонок) "price" (запрос прайса) или "offer" (предложение из категории).
 (() => {
   const EMAIL = 'kazstroitex@list.ru';
   const KINDS = {
     call:  { title: 'Обратный звонок', text: 'Оставьте номер, менеджер перезвонит в рабочее время: Пн–Пт, 9:00–18:00.', subject: 'Обратный звонок с сайта kazstroitex.kz', full: false },
+    offer: { title: 'Получить предложение', text: 'Напишите, что нужно и в каком объёме. Рассчитаем цену и срок поставки.', subject: 'Запрос предложения с сайта kazstroitex.kz', full: true },
     price: { title: 'Запросить прайс', text: 'Пришлём прайс и рассчитаем партию с доставкой.', subject: 'Запрос прайса с сайта kazstroitex.kz', full: true },
   };
   const field = (name, label, attrs = '') =>

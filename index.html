@@ -67,25 +67,32 @@ tailwind.config = { theme: { extend: {
   <div class="pointer-events-none absolute -left-24 bottom-[-120px] h-[360px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(16,112,88,.55),rgba(16,112,88,0))] blur-2xl"></div>
 
   <header class="relative z-20">
-    <div class="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-6 lg:gap-8 lg:px-16">
+    <div class="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-6 lg:gap-5 lg:px-16">
       <a href="#" class="flex items-center gap-2.5 shrink-0" aria-label="KAZSTROITEX — на главную">
         <span class="leading-none">
           <span class="block text-[19px] font-bold tracking-tight">KAZSTROITEX</span>
           <span class="mt-1 block text-[9px] uppercase tracking-[.18em] text-white/75">Industrial Group</span>
         </span>
       </a>
-      <nav class="ml-6 hidden xl:flex items-center gap-6 whitespace-nowrap text-[13px] font-semibold">
+      <nav class="ml-4 hidden xl:flex items-center gap-5 whitespace-nowrap text-[13px] font-semibold">
         <a href="o-kompanii/" class="hover:text-white/70 transition-colors">О компании</a>
-        <a href="catalog/" class="hover:text-white/70 transition-colors">Продукция</a>
+        <a href="catalog/" class="hover:text-white/70 transition-colors">Каталог</a>
         <a href="proizvodstvo/" class="hover:text-white/70 transition-colors">Производство</a>
-        <a href="partneram/" class="hover:text-white/70 transition-colors">Партнёрам</a>
+        <a href="partneram/" class="hover:text-white/70 transition-colors">Решения для бизнеса</a>
         <a href="kontakty/" class="hover:text-white/70 transition-colors">Контакты</a>
       </nav>
-      <a href="tel:+77715105026" class="ml-auto hidden md:flex items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors">
+      <details class="relative ml-auto">
+      <summary class="flex h-10 w-10 shrink-0 cursor-pointer list-none items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors [&::-webkit-details-marker]:hidden" aria-label="Поиск по сайту"><i data-lucide="search" class="h-[18px] w-[18px]"></i></summary>
+      <form action="catalog/" class="fixed inset-x-4 top-[78px] z-40 flex gap-2 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[340px] rounded-2xl bg-white p-2 text-ink shadow-2xl" role="search">
+        <label class="flex-1"><span class="sr-only">Что найти</span><input name="q" type="search" required class="field" placeholder="Одеяло, полотенце, бязь…"></label>
+        <button class="cursor-pointer rounded-xl bg-pine-700 px-4 text-[13px] font-bold text-white hover:bg-leaf">Найти</button>
+      </form>
+    </details>
+      <a href="tel:+77715105026" class="hidden md:flex items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors">
         <i data-lucide="phone" class="h-4 w-4"></i>+7 (771) 510-50-26
       </a>
-      <a href="#contacts" data-popup="call" class="ml-auto md:ml-4 hidden sm:inline-block whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[12px] font-bold text-ink hover:bg-sand transition-colors">Обратный звонок</a>
-      <a href="cart/" class="relative ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors sm:ml-0" aria-label="Корзина">
+      <a href="#contacts" data-popup="call" class="md:ml-4 hidden sm:inline-block whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[12px] font-bold text-ink hover:bg-sand transition-colors">Обратный звонок</a>
+      <a href="cart/" class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors" aria-label="Корзина">
         <i data-lucide="shopping-bag" class="h-[18px] w-[18px]"></i>
         <span data-cart-count hidden class="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-leaf px-1 text-center text-[10px] font-bold leading-[18px] text-white">0</span>
       </a>
@@ -95,9 +102,9 @@ tailwind.config = { theme: { extend: {
         </summary>
         <nav class="absolute inset-x-4 top-[84px] flex flex-col rounded-2xl bg-pine-900/95 p-3 text-[15px] font-semibold shadow-2xl backdrop-blur" onclick="if(event.target.closest('a'))this.parentElement.open=false">
           <a href="o-kompanii/" class="rounded-lg px-4 py-3 hover:bg-white/10">О компании</a>
-          <a href="catalog/" class="rounded-lg px-4 py-3 hover:bg-white/10">Продукция</a>
+          <a href="catalog/" class="rounded-lg px-4 py-3 hover:bg-white/10">Каталог</a>
           <a href="proizvodstvo/" class="rounded-lg px-4 py-3 hover:bg-white/10">Производство</a>
-          <a href="partneram/" class="rounded-lg px-4 py-3 hover:bg-white/10">Партнёрам</a>
+          <a href="partneram/" class="rounded-lg px-4 py-3 hover:bg-white/10">Решения для бизнеса</a>
           <a href="kontakty/" class="rounded-lg px-4 py-3 hover:bg-white/10">Контакты</a>
           <a href="tel:+77715105026" class="mt-2 flex items-center gap-2 rounded-lg border-t border-white/10 px-4 py-3"><i data-lucide="phone" class="h-4 w-4"></i>+7 (771) 510-50-26</a>
           <a href="#contacts" data-popup="call" class="mx-1 mb-1 rounded-full bg-white px-5 py-3 text-center text-[13px] font-bold text-ink">Обратный звонок</a>
@@ -109,9 +116,14 @@ tailwind.config = { theme: { extend: {
   <div class="relative z-10 mx-auto max-w-[1200px] px-6 pb-14 pt-10 lg:px-16 lg:pb-12 lg:pt-14">
     <h1 class="max-w-[440px] text-[34px] font-bold leading-[1.12] tracking-tight sm:text-[44px]">От хлопкового волокна до готового изделия</h1>
     <p class="mt-7 max-w-[380px] text-[15px] leading-relaxed text-white/90">Шьём и поставляем текстиль для гостиниц, медицинских и детских учреждений, компаний и дома</p>
-    <a href="catalog/" class="link-arrow mt-8 inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 text-[13px] font-bold hover:bg-[#13836a] transition-colors">
-      Ознакомиться с каталогом <i data-lucide="arrow-right" class="h-4 w-4"></i>
-    </a>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="catalog/" class="link-arrow inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 text-[13px] font-bold hover:bg-[#13836a] transition-colors">
+        Частным покупателям <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </a>
+      <a href="partneram/" class="link-arrow inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 text-[13px] font-bold hover:bg-white/10 transition-colors">
+        Организациям <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -251,9 +263,9 @@ tailwind.config = { theme: { extend: {
       </a>
       <nav class="flex flex-wrap gap-6 text-[12px] font-semibold xl:ml-8">
         <a href="o-kompanii/" class="hover:text-white/70 transition-colors">О компании</a>
-        <a href="catalog/" class="hover:text-white/70 transition-colors">Продукция</a>
+        <a href="catalog/" class="hover:text-white/70 transition-colors">Каталог</a>
         <a href="proizvodstvo/" class="hover:text-white/70 transition-colors">Производство</a>
-        <a href="partneram/" class="hover:text-white/70 transition-colors">Партнёрам</a>
+        <a href="partneram/" class="hover:text-white/70 transition-colors">Решения для бизнеса</a>
         <a href="kontakty/" class="hover:text-white/70 transition-colors">Контакты</a>
       </nav>
       <div class="flex gap-2.5 xl:ml-auto">

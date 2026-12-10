@@ -60,21 +60,32 @@ def head(title, desc, root, extra=''):
 
 def nav_links(root):
     # пункты как в макете; «Доставка и оплата» — в футере
-    return [('О компании', f'{root}o-kompanii/'), ('Продукция', f'{root}catalog/'), ('Производство', f'{root}proizvodstvo/'),
-            ('Партнёрам', f'{root}partneram/'), ('Контакты', f'{root}kontakty/')]
+    return [('О компании', f'{root}o-kompanii/'), ('Каталог', f'{root}catalog/'), ('Производство', f'{root}proizvodstvo/'),
+            ('Решения для бизнеса', f'{root}partneram/'), ('Контакты', f'{root}kontakty/')]
+
+def search_box(root):
+    # поиск по сайту = поиск по каталогу: форма уходит на /catalog/?q=, там shop.js подставляет запрос
+    return f'''<details class="relative ml-auto">
+      <summary class="flex h-10 w-10 shrink-0 cursor-pointer list-none items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors [&::-webkit-details-marker]:hidden" aria-label="Поиск по сайту"><i data-lucide="search" class="h-[18px] w-[18px]"></i></summary>
+      <form action="{root}catalog/" class="fixed inset-x-4 top-[78px] z-40 flex gap-2 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[340px] rounded-2xl bg-white p-2 text-ink shadow-2xl" role="search">
+        <label class="flex-1"><span class="sr-only">Что найти</span><input name="q" type="search" required class="field" placeholder="Одеяло, полотенце, бязь…"></label>
+        <button class="cursor-pointer rounded-xl bg-pine-700 px-4 text-[13px] font-bold text-white hover:bg-leaf">Найти</button>
+      </form>
+    </details>'''
 
 def header(root, active=''):
     links = ''.join(f'<a href="{u}" class="{"text-white" if t == active else "text-white/85"} hover:text-white transition-colors">{t}</a>' for t, u in nav_links(root))
     mob = ''.join(f'<a href="{u}" class="rounded-lg px-4 py-3 hover:bg-white/10">{t}</a>' for t, u in nav_links(root))
     return f'''<header class="relative z-30 bg-pine-900 text-white">
-  <div class="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-4 lg:gap-8 lg:px-12">
+  <div class="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-4 lg:gap-5 lg:px-12">
     <a href="{root}" class="flex shrink-0 items-center gap-2.5" aria-label="KAZSTROITEX — на главную">
       <span class="leading-none"><span class="block text-[18px] font-bold tracking-tight">KAZSTROITEX</span><span class="mt-1 block text-[9px] uppercase tracking-[.18em] text-white/70">Industrial Group</span></span>
     </a>
-    <nav class="ml-4 hidden items-center gap-6 whitespace-nowrap text-[13px] font-semibold xl:flex">{links}</nav>
-    <a href="tel:{PHONE_T}" class="ml-auto hidden items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors md:flex"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
+    <nav class="ml-2 hidden items-center gap-5 whitespace-nowrap text-[13px] font-semibold xl:flex">{links}</nav>
+    {search_box(root)}
+    <a href="tel:{PHONE_T}" class="hidden items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors md:flex"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
     <a href="{root}kontakty/" data-popup="call" class="hidden whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[12px] font-bold text-ink hover:bg-sand transition-colors lg:inline-block">Обратный звонок</a>
-    <a href="{root}cart/" class="relative ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors md:ml-2" aria-label="Корзина">
+    <a href="{root}cart/" class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors md:ml-2" aria-label="Корзина">
       <i data-lucide="shopping-bag" class="h-[18px] w-[18px]"></i>
       <span data-cart-count hidden class="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-leaf px-1 text-center text-[10px] font-bold leading-[18px]">0</span>
     </a>
@@ -171,13 +182,17 @@ def catalog_page(root, cat=None):
                 f'<button type="button" data-chip="all" aria-pressed="true" class="{btn}">Все</button>' + \
                 ''.join(f'<button type="button" data-chip="{s["id"]}" aria-pressed="false" class="{btn}">{e(s["name"])}</button>' for s in subs) + '</div>'
     grid = '\n'.join(card(p, root, i) for i, p in enumerate(items))
+    offer_btn = f'<a href="{root}partneram/#zayavka" data-popup="offer" class="btn-lift inline-flex items-center gap-2 rounded-full bg-pine-700 px-5 py-2.5 text-[13px] font-bold text-white hover:bg-leaf">Получить предложение <i data-lucide="arrow-right" class="h-4 w-4"></i></a>' if cat else ''
     desc = (f'{title} от производителя KAZSTROITEX в Алматы: {len(items)} товаров с ценами. Доставка по Казахстану.')
-    return head(f'{title} — купить в Алматы | KAZSTROITEX', desc, root) + header(root, 'Продукция') + f'''
+    return head(f'{title} — купить в Алматы | KAZSTROITEX', desc, root) + header(root, 'Каталог') + f'''
 <main class="mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12">
   {crumbs(root, [('Каталог', f'{root}catalog/' if cat else None)] + ([(title, None)] if cat else []))}
   <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
     <h1 class="text-[28px] font-bold leading-tight tracking-tight sm:text-[34px]">{e(title)}</h1>
-    <p class="text-[13px] text-ink/60">Найдено: <b data-count class="text-ink">{len(items)}</b></p>
+    <div class="flex flex-wrap items-center gap-4">
+      <p class="text-[13px] text-ink/60">Найдено: <b data-count class="text-ink">{len(items)}</b></p>
+      {offer_btn}
+    </div>
   </div>
   <div class="mt-6 grid gap-8 lg:grid-cols-[250px_1fr]">
     <aside class="min-w-0">
@@ -233,7 +248,7 @@ def product_page(p):
              ('landmark', 'Безналичный расчёт', 'Для юрлиц и ИП, физлицам — через менеджера')]
     perks_html = ''.join(f'<li class="flex gap-3"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/15 text-leaf"><i data-lucide="{ic}" class="h-[18px] w-[18px] stroke-[1.5]"></i></span><span><b class="block text-[13px]">{t}</b><span class="text-[12px] text-ink/60">{s}</span></span></li>' for ic, t, s in perks)
     return head(f'{p["name"]} — купить в Алматы | KAZSTROITEX', meta, root,
-                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n') + header(root, 'Продукция') + f'''
+                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n') + header(root, 'Каталог') + f'''
 <main class="mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12">
   {crumbs(root, crumb)}
   <div class="mt-6 grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
@@ -423,12 +438,12 @@ def step(n, t, s):
 
 def partneram_page():
     root = '../'
-    return head('Партнёрам | KAZSTROITEX', 'Текстиль оптом для гостиниц, санаториев, медучреждений и детсадов: бесплатная доставка по Алматы, отправка по Казахстану, безналичный расчёт.', root) + header(root, 'Партнёрам') + f"""
+    return head('Решения для бизнеса | KAZSTROITEX', 'Текстиль оптом для гостиниц, санаториев, медучреждений и детсадов: бесплатная доставка по Алматы, отправка по Казахстану, безналичный расчёт.', root) + header(root, 'Решения для бизнеса') + f"""
 <section class="relative overflow-hidden bg-pine-900 text-white">
   <img src="../img/factory.webp?v=5" alt="Цех KAZSTROITEX" class="absolute inset-y-0 right-0 hidden h-full w-[55%] object-cover lg:block">
   <span class="absolute inset-y-0 right-0 hidden w-[55%] bg-gradient-to-r from-pine-900 via-pine-900/60 to-pine-900/10 lg:block"></span>
   <div class="relative mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12 lg:pb-24">
-    <nav aria-label="Хлебные крошки" class="flex items-center gap-2 text-[12px] text-white/60"><a href="../" class="hover:text-white">Главная</a><span class="text-white/30">/</span><span>Партнёрам</span></nav>
+    <nav aria-label="Хлебные крошки" class="flex items-center gap-2 text-[12px] text-white/60"><a href="../" class="hover:text-white">Главная</a><span class="text-white/30">/</span><span>Решения для бизнеса</span></nav>
     <p class="mt-10 text-[13px] font-semibold text-[#8fd3bc]">Оптовым покупателям</p>
     <h1 class="mt-3 max-w-[560px] text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[44px]">Текстиль для гостиниц, медучреждений и детских садов</h1>
     <p class="mt-5 max-w-[500px] text-[15px] leading-relaxed text-white/80">Шьём в Алматы из своего хлопка. Берём заявки на любой объём, по городу оптовикам возим бесплатно, в регионы отправляем транспортной компанией.</p>
