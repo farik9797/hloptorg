@@ -69,7 +69,7 @@ def nav_links(root):
 
 def search_box(root):
     # поиск по сайту = поиск по каталогу: форма уходит на /catalog/?q=, там shop.js подставляет запрос
-    return f'''<details class="relative">
+    return f'''<details class="relative ml-auto md:ml-0">
       <summary class="flex h-10 w-10 shrink-0 cursor-pointer list-none items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors [&::-webkit-details-marker]:hidden" aria-label="Поиск по сайту"><i data-lucide="search" class="h-[18px] w-[18px]"></i></summary>
       <form action="{root}catalog/" class="fixed inset-x-4 top-[78px] z-40 flex gap-2 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[340px] rounded-2xl bg-white p-2 text-ink shadow-2xl" role="search">
         <label class="flex-1"><span class="sr-only">Что найти</span><input name="q" type="search" required class="field" placeholder="Одеяло, полотенце, бязь…"></label>
@@ -86,13 +86,13 @@ def header(root, active=''):
       <img src="{root}img/logo-light.png?v=2" alt="KazStroiTex — KAZSTROITEX INDUSTRIAL GROUP" width="841" height="240" class="h-10 w-auto">
     </a>
     <nav class="hidden items-center gap-4 whitespace-nowrap text-[13px] font-semibold xl:flex">{links}</nav>
-    <a href="{root}cart/" class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors ml-auto" aria-label="Корзина">
+    <a href="tel:{PHONE_T}" title="{PHONE}" aria-label="Позвонить: {PHONE}" class="ml-auto hidden items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors md:flex"><i data-lucide="phone" class="h-4 w-4"></i><span class="xl:sr-only">{PHONE}</span></a>
+    <a href="{root}kontakty/" data-popup="call" class="hidden whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[12px] font-bold text-ink hover:bg-sand transition-colors lg:inline-block">Обратный звонок</a>
+    {search_box(root)}
+    <a href="{root}cart/" class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors" aria-label="Корзина">
       <i data-lucide="shopping-bag" class="h-[18px] w-[18px]"></i>
       <span data-cart-count hidden class="absolute -right-1 -top-1 min-w-[18px] rounded-full bg-leaf px-1 text-center text-[10px] font-bold leading-[18px]">0</span>
     </a>
-    <a href="tel:{PHONE_T}" title="{PHONE}" aria-label="Позвонить: {PHONE}" class="hidden items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors md:flex"><i data-lucide="phone" class="h-4 w-4"></i><span class="xl:sr-only">{PHONE}</span></a>
-    <a href="{root}kontakty/" data-popup="call" class="hidden whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[12px] font-bold text-ink hover:bg-sand transition-colors lg:inline-block">Обратный звонок</a>
-    {search_box(root)}
     <details class="group xl:hidden">
       <summary class="flex h-10 w-10 shrink-0 cursor-pointer list-none items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors [&::-webkit-details-marker]:hidden" aria-label="Меню">
         <i data-lucide="menu" class="h-5 w-5 group-open:hidden"></i><i data-lucide="x" class="hidden h-5 w-5 group-open:block"></i>
