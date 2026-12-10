@@ -24,10 +24,13 @@ html.lenis, html.lenis body { height: auto; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 /* макет рассчитан на ~1280px: на широких экранах масштабируем страницу пропорционально (как на главной) */
-@media (min-width: 1440px) { body { zoom: 1.125; } }
-@media (min-width: 1600px) { body { zoom: 1.25; } }
-@media (min-width: 2200px) { body { zoom: 1.7; } }
-@media (min-width: 2800px) { body { zoom: 2.1; } }
+@media (min-width: 1440px) { body { zoom: 1.125; --z: 1.125; } }
+@media (min-width: 1600px) { body { zoom: 1.25; --z: 1.25; } }
+@media (min-width: 2200px) { body { zoom: 1.7; --z: 1.7; } }
+@media (min-width: 2800px) { body { zoom: 2.1; --z: 2.1; } }
+/* футер прижат к низу на коротких страницах; vh внутри увеличенного body растёт вместе с zoom, поэтому делим */
+.page { display:flex; flex-direction:column; min-height:calc(100vh / var(--z, 1)); }
+.page > main { flex:1 0 auto; width:100%; }
 .popup { padding:0; border:0; background:transparent; max-width:none; max-height:none; margin:auto; overflow:visible; }
 .popup::backdrop { background:rgba(8,34,28,.55); backdrop-filter:blur(4px); }
 .popup[open] { animation:popIn .35s cubic-bezier(.22,1,.36,1); }

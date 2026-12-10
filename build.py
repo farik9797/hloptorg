@@ -58,7 +58,7 @@ def head(title, desc, root, extra=''):
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="{root}assets/tw.js"></script>
 {extra}</head>
-<body class="font-sans text-ink bg-sand">
+<body class="page font-sans text-ink bg-sand">
 '''
 
 def nav_links(root):
@@ -192,7 +192,7 @@ def catalog_page(root, cat=None):
 <main class="mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12">
   {crumbs(root, [('Каталог', f'{root}catalog/' if cat else None)] + ([(title, None)] if cat else []))}
   <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
-    <h1 class="text-[28px] font-bold leading-tight tracking-tight sm:text-[34px]">{e(title)}</h1>
+    <h1 class="text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[44px]">{e(title)}</h1>
     <div class="flex flex-wrap items-center gap-4">
       <p class="text-[13px] text-ink/60">Найдено: <b data-count class="text-ink">{len(items)}</b></p>
       {offer_btn}
@@ -270,7 +270,7 @@ def product_page(p):
     </div>
     <div>
       {f'<a href="{root}catalog/{tc["slug"]}/" class="text-[12px] font-semibold text-leaf hover:underline">{e(tc["name"])}</a>' if tc else ''}
-      <h1 class="mt-2 text-[26px] font-bold leading-tight tracking-tight sm:text-[32px]">{e(p['name'])}</h1>
+      <h1 class="mt-2 text-[28px] font-bold leading-[1.15] tracking-tight sm:text-[36px]">{e(p['name'])}</h1>
       <p class="mt-3 flex items-center gap-2 text-[13px] {'text-leaf' if p['in_stock'] else 'text-ink/50'}"><span class="h-2 w-2 rounded-full {'bg-leaf' if p['in_stock'] else 'bg-ink/30'}"></span>{'В наличии' if p['in_stock'] else 'Под заказ'}</p>
       <p class="mt-6 text-[32px] font-extrabold tracking-tight">{price(p['price'])}</p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -307,7 +307,7 @@ def cart_page():
     return head('Корзина | KAZSTROITEX', 'Корзина интернет-магазина KAZSTROITEX.', root, '<meta name="robots" content="noindex">\n') + header(root) + f'''
 <main class="mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12">
   {crumbs(root, [('Корзина', None)])}
-  <h1 class="mt-4 text-[28px] font-bold tracking-tight sm:text-[34px]">Корзина</h1>
+  <h1 class="mt-4 text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[44px]">Корзина</h1>
   <div data-cart-empty hidden class="mt-6 rounded-2xl bg-white p-10 text-center">
     <i data-lucide="shopping-bag" class="mx-auto h-10 w-10 stroke-[1.3] text-ink/30"></i>
     <p class="mt-4 text-[15px] font-semibold">В корзине пока пусто</p>
@@ -336,13 +336,13 @@ def info_page(slug, title, desc, body):
     return head(f'{title} | KAZSTROITEX', desc, root) + header(root, title) + f'''
 <main class="mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12">
   {crumbs(root, [(title, None)])}
-  <h1 class="mt-4 text-[28px] font-bold tracking-tight sm:text-[34px]">{e(title)}</h1>
+  <h1 class="mt-4 text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[44px]">{e(title)}</h1>
   {body}
 </main>
 ''' + footer(root) + scripts(root)
 
 def tile(ic, t, s, h='h3'):
-    return f'<div class="reveal rounded-2xl bg-white p-6"><span class="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-leaf"><i data-lucide="{ic}" class="h-5 w-5 stroke-[1.5]"></i></span><{h} class="mt-4 text-[16px] font-bold">{t}</{h}><p class="mt-2 text-[13px] leading-relaxed text-ink/75">{s}</p></div>'
+    return f'<div class="reveal flex gap-4 rounded-2xl bg-white p-5 md:block md:p-6"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 text-leaf"><i data-lucide="{ic}" class="h-5 w-5 stroke-[1.5]"></i></span><div><{h} class="text-[16px] font-bold md:mt-4">{t}</{h}><p class="mt-1.5 text-[13px] leading-relaxed text-ink/75 md:mt-2">{s}</p></div></div>'
 
 DOSTAVKA = f'''
   <p class="mt-4 max-w-[640px] rounded-xl bg-leaf/10 px-5 py-4 text-[14px] font-semibold text-pine">Бесплатная доставка по Алматы (ТК и курьер) — для оптовых покупателей.</p>
@@ -358,7 +358,7 @@ DOSTAVKA = f'''
     {tile('landmark', 'Безналичный расчёт', 'Компания принимает оплату только по безналу. Условия для физических лиц уточняйте у менеджера.')}
   </div>
   <div class="mt-12 flex flex-wrap items-center gap-4 rounded-2xl bg-pine-700 p-6 text-white sm:p-8">
-    <p class="flex-1 text-[18px] font-bold">Рассчитаем доставку и выставим счёт</p>
+    <p class="w-full text-[18px] font-bold sm:w-auto sm:flex-1">Рассчитаем доставку и выставим счёт</p>
     <a href="tel:{PHONE_T}" class="btn-lift inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-bold text-ink"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
   </div>'''
 
@@ -391,7 +391,7 @@ def banner(img, alt, root='../'):
 
 def cta(title, root='../'):
     return f"""<div class="reveal mt-12 flex flex-wrap items-center gap-4 rounded-2xl bg-pine-700 p-6 text-white sm:p-8">
-    <p class="flex-1 text-[18px] font-bold">{title}</p>
+    <p class="w-full text-[18px] font-bold sm:w-auto sm:flex-1">{title}</p>
     <a href="tel:{PHONE_T}" class="btn-lift inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13px] font-bold text-ink"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
     <a href="{root}catalog/" class="btn-lift link-arrow inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-[13px] font-bold">Каталог <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
   </div>"""
