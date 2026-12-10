@@ -72,7 +72,7 @@ tailwind.config = { theme: { extend: {
   .hero-dot { position:relative; height:24px; width:40px; cursor:pointer; overflow:hidden; border-radius:4px; background:rgba(255,255,255,.3); padding:10px 0; background-clip:content-box; }
   .hero-dot span { position:absolute; left:0; top:10px; height:4px; width:0; border-radius:4px; background:#fff; }
   .hero-dot.is-active span { width:100%; }
-  .hero-dots-play .hero-dot.is-active span { animation:heroProgress var(--hero-delay,6s) linear forwards; }
+  .hero-dots-play .hero-dot.is-active span { animation:heroProgress var(--hero-delay,5s) linear forwards; }
   @keyframes heroProgress { from { width:0; } to { width:100%; } }
   @media (prefers-reduced-motion: reduce) { .hero-bg, .hero-bg img, .hero-slide { transition:none; } .hero-bg img { transform:none; } }
 </style>
@@ -476,13 +476,13 @@ try { const n = Object.values(JSON.parse(localStorage.getItem('kht-cart')) || {}
 })();
 </script>
 <script>
-// Слайдер первого экрана: автопрокрутка 6 с без остановки (по просьбе клиента), пауза только в скрытой вкладке, свайп на телефоне.
+// Слайдер первого экрана: автопрокрутка 5 с без остановки (по просьбе клиента), пауза только в скрытой вкладке, свайп на телефоне.
 // При «уменьшить движение» автопрокрутки нет — слайды листаются только кнопками.
 (() => {
   const hero = document.querySelector('[data-slider]'); if (!hero) return;
   const slides = [...hero.querySelectorAll('[data-slide]')], bgs = [...document.querySelectorAll('[data-slide-bg]')];
   const dots = [...document.querySelectorAll('[data-dot]')], box = dots[0].parentElement;
-  const DELAY = 6000, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DELAY = 5000, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0, timer = null;
   function go(n) {
     i = (n + slides.length) % slides.length;
