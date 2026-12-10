@@ -56,6 +56,14 @@ tailwind.config = { theme: { extend: {
   @media (min-width: 2200px) { body { zoom: 1.7; } }
   @media (min-width: 2800px) { body { zoom: 2.1; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none!important; animation:none!important; } }
+  /* первый экран — ровно высота окна: body увеличен zoom'ом (значения как в site.css), а vh внутри него увеличивается тоже */
+  :root { --z:1; }
+  @media (min-width:1440px) { :root { --z:1.125; } }
+  @media (min-width:1600px) { :root { --z:1.25; } }
+  @media (min-width:1800px) { :root { --z:1.4; } }
+  @media (min-width:2200px) { :root { --z:1.7; } }
+  @media (min-width:2800px) { :root { --z:2.1; } }
+  .hero-h { min-height:calc(100vh / var(--z)); }
   /* слайдер первого экрана */
   .hero-bg { position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease; }
   .hero-bg.is-active { opacity:1; }
@@ -74,7 +82,7 @@ tailwind.config = { theme: { extend: {
 <body class="font-sans text-ink bg-sand">
 
 <!-- HERO -->
-<section class="relative flex min-h-screen flex-col overflow-hidden bg-[#0c1f1a] text-white">
+<section class="hero-h relative flex flex-col overflow-hidden bg-[#0c1f1a] text-white">
   <div data-slide-bg class="hero-bg is-active" aria-hidden="true"><video src="img/hero.mp4?v=2" poster="img/hero-poster.webp?v=2" autoplay muted loop playsinline preload="auto" class="hero-media h-full w-full object-cover object-[60%_center]"></video></div>
   <div data-slide-bg class="hero-bg" aria-hidden="true"><img src="img/factory.webp?v=5" alt="" class="hero-media h-full w-full object-cover"></div>
   <div data-slide-bg class="hero-bg" aria-hidden="true"><img src="img/hero-hotel.webp?v=1" alt="" class="hero-media h-full w-full object-cover object-[65%_center]"></div>
@@ -128,11 +136,11 @@ tailwind.config = { theme: { extend: {
     </div>
   </header>
 
-  <div class="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center px-6 pb-10 pt-10 lg:px-16 lg:pb-14">
+  <div class="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center px-6 pb-10 pt-10 lg:px-16 lg:pb-10 lg:pt-4">
     <div data-slider class="grid" role="region" aria-roledescription="карусель" aria-label="Главные предложения">
       <div data-slide class="hero-slide is-active" role="group" aria-roledescription="слайд" aria-label="1 из 3">
       <p class="flex items-center gap-3 text-[12px] font-semibold text-white/80"><span class="h-px w-7 bg-white/60"></span>От хлопкового волокна до готового изделия</p>
-      <h1 class="mt-5 max-w-[560px] text-[34px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">Текстиль, созданный с заботой о качестве жизни</h1>
+      <h1 class="mt-5 max-w-[560px] text-[34px] lg:max-w-[700px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">Текстиль, созданный с заботой о качестве жизни</h1>
       <p class="mt-6 max-w-[400px] text-[15px] leading-relaxed text-white/90">Собственное производство. Натуральные материалы. Комплексные текстильные решения.</p>
       <ul class="mt-5 flex flex-wrap gap-2 text-[12px] font-semibold">
         <li class="rounded-full bg-leaf/80 px-3 py-1.5">Производство</li>
@@ -150,7 +158,7 @@ tailwind.config = { theme: { extend: {
       </div>
       <div data-slide class="hero-slide" role="group" aria-roledescription="слайд" aria-label="2 из 3">
         <p class="flex items-center gap-3 text-[12px] font-semibold text-white/80"><span class="h-px w-7 bg-white/60"></span>Собственное производство</p>
-        <h2 class="mt-5 max-w-[560px] text-[34px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">От хлопкового волокна до готового изделия</h2>
+        <h2 class="mt-5 max-w-[560px] text-[34px] lg:max-w-[700px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">От хлопкового волокна до готового изделия</h2>
         <p class="mt-6 max-w-[420px] text-[15px] leading-relaxed text-white/90">Хлопок растёт на наших полях на юге Казахстана, шьём в своём цехе в Алматы на японском оборудовании.</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="proizvodstvo/" class="link-arrow inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 text-[13px] font-bold hover:bg-[#13836a] transition-colors">О производстве <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
@@ -159,7 +167,7 @@ tailwind.config = { theme: { extend: {
       </div>
       <div data-slide class="hero-slide" role="group" aria-roledescription="слайд" aria-label="3 из 3">
         <p class="flex items-center gap-3 text-[12px] font-semibold text-white/80"><span class="h-px w-7 bg-white/60"></span>Для бизнеса и учреждений</p>
-        <h2 class="mt-5 max-w-[560px] text-[34px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">Текстильные решения для жизни и бизнеса</h2>
+        <h2 class="mt-5 max-w-[560px] text-[34px] lg:max-w-[700px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">Текстильные решения для жизни и бизнеса</h2>
         <p class="mt-6 max-w-[420px] text-[15px] leading-relaxed text-white/90">Оснащаем гостиницы, больницы и детские сады. Работаем по договору, расчёт по безналу.</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="partneram/#zayavka" data-popup="offer" class="link-arrow inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 text-[13px] font-bold hover:bg-[#13836a] transition-colors">Получить предложение <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
@@ -167,7 +175,7 @@ tailwind.config = { theme: { extend: {
         </div>
       </div>
     </div>
-    <div class="mt-10 flex items-center gap-4 lg:mt-14">
+    <div class="mt-10 flex items-center gap-4">
       <button type="button" data-prev class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors" aria-label="Предыдущий слайд"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>
       <div class="flex gap-2">
         <button type="button" data-dot class="hero-dot" aria-label="Слайд 1"><span></span></button>
