@@ -27,7 +27,8 @@ def tree_ids(cid):  # категория + все её потомки
 
 def price(n): return f'{n:,}'.replace(',', ' ') + ' ₸'
 
-def img(p, root): return f'{root}img/p/{p["imgs"][0]}.webp' if p['imgs'] else ''
+IMG_V = '2'  # 10.12.2026: снят водяной знак kht.kz — новая версия фото против кеша
+def img(p, root): return f'{root}img/p/{p["imgs"][0]}.webp?v={IMG_V}' if p['imgs'] else ''
 
 for p in PRODS:
     p['all_cats'] = sorted({x for c in p['cats'] for x in (c, top(c))})
@@ -210,7 +211,7 @@ def product_page(p):
     tc = CATS[top(p['cats'][0])] if p['cats'] else None
     tc_full = next((c for c in TOPS if tc and c['id'] == tc['id']), None)
     crumb = [('Каталог', f'{root}catalog/')] + ([(tc['name'], f'{root}catalog/{tc["slug"]}/')] if tc else []) + [(p['name'], None)]
-    imgs = [f'{root}img/p/{i}.webp' for i in p['imgs']]
+    imgs = [f'{root}img/p/{i}.webp?v={IMG_V}' for i in p['imgs']]
     main_img = (f'<img id="main-img" src="{imgs[0]}" alt="{e(p["name"])}" class="h-full w-full object-contain p-6">' if imgs
                 else '<span class="flex h-full items-center justify-center text-[13px] text-ink/40">Фото скоро</span>')
     thumbs = ''.join(f'<button type="button" onclick="document.getElementById(\'main-img\').src=\'{u}\'" class="h-20 w-20 cursor-pointer overflow-hidden rounded-xl border border-ink/10 bg-white hover:border-leaf transition-colors" aria-label="Фото {n + 1}"><img src="{u}" alt="" class="h-full w-full object-contain p-1.5"></button>' for n, u in enumerate(imgs)) if len(imgs) > 1 else ''
@@ -519,7 +520,7 @@ write('o-kompanii/index.html', info_page('o-kompanii', 'О компании', 'K
 write('proizvodstvo/index.html', info_page('proizvodstvo', 'Производство', 'Цех KAZSTROITEX в Алматы, 600 м², японское оборудование, собственный хлопок с юга Казахстана.', PROIZVODSTVO))
 write('partneram/index.html', partneram_page())
 write('kontakty/index.html', info_page('kontakty', 'Контакты', f'Контакты KAZSTROITEX: {ADDR}, {PHONE}, {EMAIL}.', KONTAKTY))
-prod_map = {p['id']: [p['name'], p['price'], f'img/p/{p["imgs"][0]}.webp' if p['imgs'] else 'img/logo-mark.png', p['slug']] for p in PRODS}
+prod_map = {p['id']: [p['name'], p['price'], f'img/p/{p["imgs"][0]}.webp?v={IMG_V}' if p['imgs'] else 'img/logo-mark.png', p['slug']] for p in PRODS}
 write('assets/products.js', 'window.PRODUCTS = ' + json.dumps(prod_map, ensure_ascii=False, separators=(',', ':')) + ';\n')
 assert all(os.path.exists(f'product/{p["slug"]}/index.html') for p in PRODS)
 print(f'каталог: {len(TOPS)} категорий, {len(PRODS)} товаров — готово')
