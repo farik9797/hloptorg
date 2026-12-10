@@ -291,6 +291,11 @@ def product_page(p):
     </div>
   </div>
   {f'<section class="mt-12 max-w-[760px]"><h2 class="text-[22px] font-bold tracking-tight">Описание</h2><div class="prose-shop mt-4 text-[14px] leading-relaxed text-ink/85">{desc_html}</div></section>' if desc_html else ''}
+  <section class="mt-12 max-w-[760px]">
+    <h2 class="text-[22px] font-bold tracking-tight">Отзывы</h2>
+    <p class="mt-3 text-[14px] leading-relaxed text-ink/75">Отзывов об этом товаре пока нет. Если вы его покупали, напишите, как он вам: размер, ткань, как держится после стирок.</p>
+    <button type="button" data-popup="review" data-item="{e(p['name'])}" class="btn-lift mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full border border-ink/15 bg-white px-5 py-3 text-[13px] font-bold hover:border-leaf transition-colors"><i data-lucide="message-square-plus" class="h-4 w-4 text-leaf"></i>Оставить отзыв</button>
+  </section>
   {rel}
 </main>
 ''' + footer(root) + scripts(root)
