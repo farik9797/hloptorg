@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Генератор страниц магазина из data/catalog.json: каталог, категории, товары, корзина, доставка, контакты.
 Запуск: python3 build.py  (главная index.html правится вручную)."""
-import json, html, os, shutil
+import json, html, os, re, shutil
 from urllib.parse import quote
 # версия ассетов против кеша браузера: меняется при каждой правке site.css / shop.js / popup.js
 import hashlib
@@ -10,9 +10,8 @@ ASSET_V = hashlib.md5(b"".join(open(f"assets/{n}", "rb").read() for n in ("site.
 D = json.load(open('data/catalog.json', encoding='utf-8'))
 CATS = {c['id']: c for c in D['cats']}
 PRODS = D['products']
-PHONE, PHONE_T = '+7 (727) 352-84-56', '+77273528456'
-PHONE2 = '+7 (771) 265-33-38'
-EMAIL = 'kazhloptorg@mail.ru'
+PHONE, PHONE_T = '+7 (771) 510-50-26', '+77715105026'
+EMAIL = 'kazstroitex@list.ru'
 ADDR = 'г. Алматы, мкр. Сайран, д. 14, офис 203'
 e = html.escape
 
@@ -68,9 +67,9 @@ def header(root, active=''):
     mob = ''.join(f'<a href="{u}" class="rounded-lg px-4 py-3 hover:bg-white/10">{t}</a>' for t, u in nav_links(root))
     return f'''<header class="relative z-30 bg-pine-900 text-white">
   <div class="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-4 lg:gap-8 lg:px-12">
-    <a href="{root}" class="flex shrink-0 items-center gap-2.5" aria-label="КазХлопТорг — на главную">
+    <a href="{root}" class="flex shrink-0 items-center gap-2.5" aria-label="KAZSTROITEX — на главную">
       <img src="{root}img/logo-mark.png" alt="" class="h-9 w-auto">
-      <span class="leading-none"><span class="block text-[18px] font-bold tracking-tight">КазХлопТорг</span><span class="mt-1 block text-[9px] text-white/70">Текстиль. Комфорт. Качество</span></span>
+      <span class="leading-none"><span class="block text-[18px] font-bold tracking-tight">KAZSTROITEX</span><span class="mt-1 block text-[9px] uppercase tracking-[.18em] text-white/70">Industrial Group</span></span>
     </a>
     <nav class="ml-4 hidden items-center gap-6 whitespace-nowrap text-[13px] font-semibold xl:flex">{links}</nav>
     <a href="tel:{PHONE_T}" class="ml-auto hidden items-center gap-2 whitespace-nowrap text-[13px] font-semibold hover:text-white/75 transition-colors md:flex"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a>
@@ -98,9 +97,9 @@ def footer(root):
     return f'''<footer class="bg-pine-900 text-white">
   <div class="mx-auto max-w-[1200px] px-6 lg:px-10">
     <div class="flex flex-wrap items-center gap-x-10 gap-y-6 py-7 xl:flex-nowrap">
-      <a href="{root}" class="flex items-center gap-2.5" aria-label="КазХлопТорг — на главную">
+      <a href="{root}" class="flex items-center gap-2.5" aria-label="KAZSTROITEX — на главную">
         <img src="{root}img/logo-mark.png" alt="" class="h-10 w-auto">
-        <span class="leading-none"><span class="block text-[19px] font-bold tracking-tight">КазХлопТорг</span><span class="mt-1 block text-[9px] text-white/70">Текстиль. Комфорт. Качество</span></span>
+        <span class="leading-none"><span class="block text-[19px] font-bold tracking-tight">KAZSTROITEX</span><span class="mt-1 block text-[9px] uppercase tracking-[.18em] text-white/70">Industrial Group</span></span>
       </a>
       <nav class="flex flex-wrap gap-6 text-[12px] font-semibold xl:ml-8">{links}</nav>
       <div class="xl:ml-auto text-[12px] xl:text-right xl:whitespace-nowrap">
@@ -109,7 +108,7 @@ def footer(root):
       </div>
     </div>
     <div class="flex flex-wrap gap-x-24 gap-y-2 border-t border-white/10 py-5 text-[11px] text-white/60">
-      <span>© 2026 КазХлопТорг. Все права защищены.</span>
+      <span>© 2026 KAZSTROITEX INDUSTRIAL GROUP. Все права защищены.</span>
       <span><a href="#" class="hover:text-white transition-colors">Политика конфиденциальности</a><span class="mx-3 text-white/30">|</span><a href="{root}dostavka/" class="hover:text-white transition-colors">Доставка и оплата</a></span>
     </div>
   </div>
@@ -173,8 +172,8 @@ def catalog_page(root, cat=None):
                 f'<button type="button" data-chip="all" aria-pressed="true" class="{btn}">Все</button>' + \
                 ''.join(f'<button type="button" data-chip="{s["id"]}" aria-pressed="false" class="{btn}">{e(s["name"])}</button>' for s in subs) + '</div>'
     grid = '\n'.join(card(p, root, i) for i, p in enumerate(items))
-    desc = (f'{title} от производителя КазХлопТорг в Алматы: {len(items)} товаров с ценами. Доставка по Казахстану.')
-    return head(f'{title} — купить в Алматы | КазХлопТорг', desc, root) + header(root, 'Продукция') + f'''
+    desc = (f'{title} от производителя KAZSTROITEX в Алматы: {len(items)} товаров с ценами. Доставка по Казахстану.')
+    return head(f'{title} — купить в Алматы | KAZSTROITEX', desc, root) + header(root, 'Продукция') + f'''
 <main class="mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12">
   {crumbs(root, [('Каталог', f'{root}catalog/' if cat else None)] + ([(title, None)] if cat else []))}
   <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
@@ -223,18 +222,18 @@ def product_page(p):
         rel = f'''<section class="mt-16"><div class="flex items-end justify-between gap-4"><h2 class="text-[24px] font-bold tracking-tight">Похожие товары</h2>
         <a href="{root}catalog/{tc['slug']}/" class="link-arrow inline-flex items-center gap-2 text-[13px] font-bold text-pine hover:text-leaf transition-colors">Все {len(tc_full['items'])} <i data-lucide="arrow-right" class="h-4 w-4"></i></a></div>
         <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-4">{''.join(card(q, root) for q in related)}</div></section>'''
-    desc_html = p['desc'] or p['short']
+    desc_html = rebrand(p['desc'] or p['short'])
     ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': p['name'],
           'image': [f'https://farik9797.github.io/hloptorg/img/p/{i}.webp' for i in p['imgs']],
-          'brand': {'@type': 'Brand', 'name': 'КазХлопТорг'},
+          'brand': {'@type': 'Brand', 'name': 'KAZSTROITEX'},
           'offers': {'@type': 'Offer', 'price': p['price'], 'priceCurrency': 'KZT',
                      'availability': 'https://schema.org/' + ('InStock' if p['in_stock'] else 'OutOfStock')}}
-    meta = f'{p["name"]} — {price(p["price"]).replace(chr(160), " ")}. Купить у производителя КазХлопТорг в Алматы, доставка по Казахстану.'
+    meta = f'{p["name"]} — {price(p["price"]).replace(chr(160), " ")}. Купить у производителя KAZSTROITEX в Алматы, доставка по Казахстану.'
     perks = [('truck', 'Доставка по Казахстану', 'Транспортной компанией или курьером'),
              ('store', 'Самовывоз в Алматы', 'Пн–Пт 9:00–18:00, мкр. Сайран, 14'),
              ('landmark', 'Безналичный расчёт', 'Для юрлиц и ИП, физлицам — через менеджера')]
     perks_html = ''.join(f'<li class="flex gap-3"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/15 text-leaf"><i data-lucide="{ic}" class="h-[18px] w-[18px] stroke-[1.5]"></i></span><span><b class="block text-[13px]">{t}</b><span class="text-[12px] text-ink/60">{s}</span></span></li>' for ic, t, s in perks)
-    return head(f'{p["name"]} — купить в Алматы | КазХлопТорг', meta, root,
+    return head(f'{p["name"]} — купить в Алматы | KAZSTROITEX', meta, root,
                 f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n') + header(root, 'Продукция') + f'''
 <main class="mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12">
   {crumbs(root, crumb)}
@@ -269,7 +268,7 @@ def product_page(p):
 # ---------- корзина ----------
 def cart_page():
     root = '../'
-    return head('Корзина | КазХлопТорг', 'Корзина интернет-магазина КазХлопТорг.', root, '<meta name="robots" content="noindex">\n') + header(root) + f'''
+    return head('Корзина | KAZSTROITEX', 'Корзина интернет-магазина KAZSTROITEX.', root, '<meta name="robots" content="noindex">\n') + header(root) + f'''
 <main class="mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12">
   {crumbs(root, [('Корзина', None)])}
   <h1 class="mt-4 text-[28px] font-bold tracking-tight sm:text-[34px]">Корзина</h1>
@@ -298,7 +297,7 @@ def cart_page():
 # ---------- доставка и контакты (тексты с действующего сайта) ----------
 def info_page(slug, title, desc, body):
     root = '../'
-    return head(f'{title} | КазХлопТорг', desc, root) + header(root, title) + f'''
+    return head(f'{title} | KAZSTROITEX', desc, root) + header(root, title) + f'''
 <main class="mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12">
   {crumbs(root, [(title, None)])}
   <h1 class="mt-4 text-[28px] font-bold tracking-tight sm:text-[34px]">{e(title)}</h1>
@@ -331,18 +330,26 @@ KONTAKTY = f'''
   <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
     <div class="space-y-4">
       {tile('map-pin', 'Адрес', ADDR + '<br>Самовывоз: Пн–Пт 9:00–18:00, Сб–Вс — выходной', 'h2')}
-      {tile('phone', 'Телефоны', f'<a href="tel:{PHONE_T}" class="font-semibold hover:text-leaf">{PHONE}</a><br><a href="tel:+77712653338" class="font-semibold hover:text-leaf">{PHONE2}</a>', 'h2')}
+      {tile('phone', 'Телефон', f'<a href="tel:{PHONE_T}" class="font-semibold hover:text-leaf">{PHONE}</a>', 'h2')}
       {tile('mail', 'Почта', f'<a href="mailto:{EMAIL}" class="font-semibold hover:text-leaf">{EMAIL}</a>', 'h2')}
-      {tile('building-2', 'О компании', 'ТОО «КазХлопТорг», на рынке с мая 2013 года', 'h2')}
+      {tile('building-2', 'О компании', 'KAZSTROITEX INDUSTRIAL GROUP, на рынке с мая 2013 года', 'h2')}
     </div>
     <div class="reveal relative min-h-[420px] overflow-hidden rounded-2xl bg-white">
       <!-- 2ГИС: карточка фирмы на карте, без рекламы (поисковый виджет Яндекса показывал рекламу) -->
-      <iframe title="КазХлопТорг на карте 2ГИС" src="https://widgets.2gis.com/widget?type=firmsonmap&options=%7B%22pos%22%3A%7B%22lat%22%3A43.23557%2C%22lon%22%3A76.863647%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22almaty%22%7D%2C%22org%22%3A%2270000001040625718%22%7D" class="absolute inset-0 h-full w-full border-0" loading="lazy"></iframe>
+      <iframe title="KAZSTROITEX на карте 2ГИС" src="https://widgets.2gis.com/widget?type=firmsonmap&options=%7B%22pos%22%3A%7B%22lat%22%3A43.23557%2C%22lon%22%3A76.863647%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22almaty%22%7D%2C%22org%22%3A%2270000001040625718%22%7D" class="absolute inset-0 h-full w-full border-0" loading="lazy"></iframe>
     </div>
   </div>'''
 
 
-# ---------- о компании, производство, партнёрам (факты — со страниц hloptorg.kz «О нас» и главной) ----------
+# описания товаров взяты со старого сайта: старое название и телефон меняем на новые
+_Q = r'(?:&laquo;|&#171;|&quot;|«|")?'
+_QE = r'(?:&raquo;|&#187;|&quot;|»|")?'
+def rebrand(h):
+    h = re.sub(r'ТОО\s*' + _Q + r'\s*Каз[Хх]лоп[Тт]орг\s*' + _QE, 'KAZSTROITEX INDUSTRIAL GROUP', h)
+    h = re.sub(_Q + r'Каз[Хх]лоп[Тт]орг' + _QE, 'KAZSTROITEX', h)
+    return re.sub(r'(?:\+7|8)[ (-]*708[) -]*661[ -]?66[ -]?30', PHONE, h)
+
+# ---------- о компании, производство, партнёрам (факты — со страниц kht.kz (hloptorg.kz) «О нас» и главной) ----------
 def banner(img, alt, root='../'):
     return f'<div class="reveal mt-6 aspect-[21/9] overflow-hidden rounded-2xl"><img src="{root}img/{img}" alt="{alt}" class="h-full w-full object-cover"></div>'
 
@@ -359,8 +366,9 @@ def stat(n, t):
 O_KOMPANII = f"""
   <div class="mt-6 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
     <div class="space-y-4 text-[15px] leading-relaxed text-ink/85">
-      <p>ТОО «КазХлопТорг» работает с мая 2013 года. Шьём и поставляем текстиль для гостиниц, ресторанов, бань, саун и спа, а ещё для медучреждений, детских садов, пансионатов, пассажирских перевозок и вооружённых сил. Есть и домашний текстиль.</p>
+      <p>KAZSTROITEX INDUSTRIAL GROUP работает с мая 2013 года. Шьём и поставляем текстиль для гостиниц, ресторанов, бань, саун и спа, а ещё для медучреждений, детских садов, пансионатов, пассажирских перевозок и вооружённых сил. Есть и домашний текстиль.</p>
       <p>Хлопок для продукции выращиваем сами, на юге Казахстана. Шьём в Алматы. За эти годы сделали много текстильных проектов по всей стране.</p>
+      <p>Берём на себя весь путь: подбираем материал, шьём, комплектуем и привозим готовые изделия. С каждым заказчиком заранее договариваемся о цене и сроках поставки и выполняем договор.</p>
     </div>
     <div class="grid grid-cols-2 gap-3">
       {stat('2013', 'год основания')}
@@ -377,10 +385,19 @@ O_KOMPANII = f"""
     {tile('layers', 'Технические ткани', 'Марля, бязь, набивные и отбелённые ткани, вафельное и нетканое полотно, технические салфетки.')}
     {tile('package', 'Другое', 'Вата хлопковая, корпе с казахским орнаментом, наперники, шпагаты и нити, брезентовый полог, мешки, полиэтиленовая плёнка.')}
   </div>
+  <h2 class="mt-12 text-[22px] font-bold tracking-tight">Почему выбирают KAZSTROITEX</h2>
+  <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {tile('package-check', 'Поставка под ключ', 'От подбора ткани и пошива до комплектации и доставки готовой партии.')}
+    {tile('shield-check', 'Контроль качества', 'Следим за тканью и пошивом, сверяем изделие с требованиями заказчика.')}
+    {tile('ruler', 'Под ваш объект', 'Учитываем объём партии и технические требования к каждому изделию.')}
+    {tile('calendar-check', 'Сроки по договору', 'Соблюдаем договорённости и рассчитываем на долгую работу с партнёрами.')}
+    {tile('landmark', 'B2B и госзакупки', 'Знаем требования корпоративных клиентов и участников государственных закупок.')}
+    {tile('map-pin', 'Казахстанская компания', 'Производим в Казахстане и работаем на внутренний рынок.')}
+  </div>
   {cta('Подберём текстиль под ваш объект')}"""
 
 PROIZVODSTVO = f"""
-  {banner('factory.webp?v=5', 'Цех КазХлопТорг')}
+  {banner('factory.webp?v=5', 'Цех KAZSTROITEX')}
   <div class="mt-10 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
     <div class="space-y-4 text-[15px] leading-relaxed text-ink/85">
       <p>Цех находится в Алматы, площадь 600 м². Здесь шьём гостиничный и домашний текстиль, спецодежду и медицинскую униформу, делаем технические ткани, шпагаты и нити, хлопковую вату.</p>
@@ -407,13 +424,13 @@ def step(n, t, s):
 
 def partneram_page():
     root = '../'
-    return head('Партнёрам | КазХлопТорг', 'Текстиль оптом для гостиниц, санаториев, медучреждений и детсадов: бесплатная доставка по Алматы, отправка по Казахстану, безналичный расчёт.', root) + header(root, 'Партнёрам') + f"""
+    return head('Партнёрам | KAZSTROITEX', 'Текстиль оптом для гостиниц, санаториев, медучреждений и детсадов: бесплатная доставка по Алматы, отправка по Казахстану, безналичный расчёт.', root) + header(root, 'Партнёрам') + f"""
 <section class="relative overflow-hidden bg-pine-900 text-white">
-  <img src="../img/factory.webp?v=5" alt="Цех КазХлопТорг" class="absolute inset-y-0 right-0 hidden h-full w-[55%] object-cover lg:block">
+  <img src="../img/factory.webp?v=5" alt="Цех KAZSTROITEX" class="absolute inset-y-0 right-0 hidden h-full w-[55%] object-cover lg:block">
   <span class="absolute inset-y-0 right-0 hidden w-[55%] bg-gradient-to-r from-pine-900 via-pine-900/60 to-pine-900/10 lg:block"></span>
   <div class="relative mx-auto max-w-[1200px] px-6 pb-16 pt-8 lg:px-12 lg:pb-24">
     <nav aria-label="Хлебные крошки" class="flex items-center gap-2 text-[12px] text-white/60"><a href="../" class="hover:text-white">Главная</a><span class="text-white/30">/</span><span>Партнёрам</span></nav>
-    <p class="mt-10 text-[13px] font-semibold text-[#8fc4a5]">Оптовым покупателям</p>
+    <p class="mt-10 text-[13px] font-semibold text-[#8fd3bc]">Оптовым покупателям</p>
     <h1 class="mt-3 max-w-[560px] text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[44px]">Текстиль для гостиниц, медучреждений и детских садов</h1>
     <p class="mt-5 max-w-[500px] text-[15px] leading-relaxed text-white/80">Шьём в Алматы из своего хлопка. Берём заявки на любой объём, по городу оптовикам возим бесплатно, в регионы отправляем транспортной компанией.</p>
     <div class="mt-8 flex flex-wrap gap-3">
@@ -465,9 +482,8 @@ def partneram_page():
       <h2 class="text-[26px] font-bold tracking-tight sm:text-[30px]">Пришлём прайс и рассчитаем партию</h2>
       <p class="mt-3 max-w-[420px] text-[14px] leading-relaxed text-white/75">Оставьте контакты, менеджер свяжется в рабочее время: Пн–Пт, 9:00–18:00.</p>
       <ul class="mt-8 space-y-3 text-[14px]">
-        <li><a href="tel:{PHONE_T}" class="inline-flex items-center gap-3 hover:text-[#8fc4a5]"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a></li>
-        <li><a href="tel:+77712653338" class="inline-flex items-center gap-3 hover:text-[#8fc4a5]"><i data-lucide="smartphone" class="h-4 w-4"></i>{PHONE2}</a></li>
-        <li><a href="mailto:{EMAIL}" class="inline-flex items-center gap-3 hover:text-[#8fc4a5]"><i data-lucide="mail" class="h-4 w-4"></i>{EMAIL}</a></li>
+        <li><a href="tel:{PHONE_T}" class="inline-flex items-center gap-3 hover:text-[#8fd3bc]"><i data-lucide="phone" class="h-4 w-4"></i>{PHONE}</a></li>
+        <li><a href="mailto:{EMAIL}" class="inline-flex items-center gap-3 hover:text-[#8fd3bc]"><i data-lucide="mail" class="h-4 w-4"></i>{EMAIL}</a></li>
       </ul>
     </div>
     <form data-partner class="grid content-start gap-3 bg-white p-6 text-ink sm:grid-cols-2 sm:p-8">
@@ -485,7 +501,7 @@ def partneram_page():
 document.querySelector('[data-partner]').addEventListener('submit', e => {{
   e.preventDefault(); const f = new FormData(e.target);
   const body = `Заявка партнёра с сайта\\n\\nИмя: ${{f.get('name')}}\\nТелефон: ${{f.get('phone')}}\\nКомпания: ${{f.get('company') || '—'}}\\n\\n${{f.get('comment') || ''}}`;
-  location.href = 'mailto:{EMAIL}?subject=' + encodeURIComponent('Оптовая заявка с сайта hloptorg.kz') + '&body=' + encodeURIComponent(body);
+  location.href = 'mailto:{EMAIL}?subject=' + encodeURIComponent('Оптовая заявка с сайта kazstroitex.kz') + '&body=' + encodeURIComponent(body);
   e.target.querySelector('[data-ok]').hidden = false;
 }});
 </script>
@@ -500,11 +516,11 @@ for c in TOPS:
 for p in PRODS:
     write(f'product/{p["slug"]}/index.html', product_page(p))
 write('cart/index.html', cart_page())
-write('dostavka/index.html', info_page('dostavka', 'Доставка и оплата', 'Доставка текстиля КазХлопТорг по Казахстану: транспортная компания, курьер, самовывоз в Алматы. Безналичный расчёт.', DOSTAVKA))
-write('o-kompanii/index.html', info_page('o-kompanii', 'О компании', 'ТОО «КазХлопТорг» с 2013 года шьёт текстиль для гостиниц, медучреждений и дома из собственного хлопка. Производство в Алматы.', O_KOMPANII))
-write('proizvodstvo/index.html', info_page('proizvodstvo', 'Производство', 'Цех КазХлопТорг в Алматы, 600 м², японское оборудование, собственный хлопок с юга Казахстана.', PROIZVODSTVO))
+write('dostavka/index.html', info_page('dostavka', 'Доставка и оплата', 'Доставка текстиля KAZSTROITEX по Казахстану: транспортная компания, курьер, самовывоз в Алматы. Безналичный расчёт.', DOSTAVKA))
+write('o-kompanii/index.html', info_page('o-kompanii', 'О компании', 'KAZSTROITEX INDUSTRIAL GROUP с 2013 года шьёт текстиль для гостиниц, медучреждений и дома из собственного хлопка. Производство в Алматы.', O_KOMPANII))
+write('proizvodstvo/index.html', info_page('proizvodstvo', 'Производство', 'Цех KAZSTROITEX в Алматы, 600 м², японское оборудование, собственный хлопок с юга Казахстана.', PROIZVODSTVO))
 write('partneram/index.html', partneram_page())
-write('kontakty/index.html', info_page('kontakty', 'Контакты', f'Контакты КазХлопТорг: {ADDR}, {PHONE}, {EMAIL}.', KONTAKTY))
+write('kontakty/index.html', info_page('kontakty', 'Контакты', f'Контакты KAZSTROITEX: {ADDR}, {PHONE}, {EMAIL}.', KONTAKTY))
 prod_map = {p['id']: [p['name'], p['price'], f'img/p/{p["imgs"][0]}.webp' if p['imgs'] else 'img/logo-mark.png', p['slug']] for p in PRODS}
 write('assets/products.js', 'window.PRODUCTS = ' + json.dumps(prod_map, ensure_ascii=False, separators=(',', ':')) + ';\n')
 assert all(os.path.exists(f'product/{p["slug"]}/index.html') for p in PRODS)

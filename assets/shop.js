@@ -1,4 +1,4 @@
-// Магазин КазХлопТорг: корзина (localStorage), фильтры каталога, страница корзины.
+// Магазин KAZSTROITEX: корзина (localStorage), фильтры каталога, страница корзины.
 (() => {
   const ROOT = window.ROOT || './';
   const P = window.PRODUCTS || {};            // id → [название, цена, фото, slug]
@@ -173,7 +173,7 @@
       const lines = Object.keys(c).filter(id => P[id]).map(id => `• ${P[id][0]} — ${c[id]} шт. × ${fmt(P[id][1])}`);
       const total = Object.keys(c).filter(id => P[id]).reduce((s, id) => s + P[id][1] * c[id], 0);
       const body = `Заявка с сайта\n\nИмя: ${f.get('name')}\nТелефон: ${f.get('phone')}\nКомментарий: ${f.get('comment') || '—'}\n\n${lines.join('\n')}\n\nИтого: ${fmt(total)}`;
-      location.href = `mailto:kazhloptorg@mail.ru?subject=${encodeURIComponent('Заказ с сайта hloptorg.kz')}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:kazstroitex@list.ru?subject=${encodeURIComponent('Заказ с сайта kazstroitex.kz')}&body=${encodeURIComponent(body)}`;
       document.querySelector('[data-order-ok]').hidden = false;
     });
   }

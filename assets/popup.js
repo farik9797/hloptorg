@@ -1,9 +1,9 @@
 // Попапы-формы: кнопки с data-popup="call" (обратный звонок) или "price" (запрос прайса).
 (() => {
-  const EMAIL = 'kazhloptorg@mail.ru';
+  const EMAIL = 'kazstroitex@list.ru';
   const KINDS = {
-    call:  { title: 'Обратный звонок', text: 'Оставьте номер, менеджер перезвонит в рабочее время: Пн–Пт, 9:00–18:00.', subject: 'Обратный звонок с сайта hloptorg.kz', full: false },
-    price: { title: 'Запросить прайс', text: 'Пришлём прайс и рассчитаем партию с доставкой.', subject: 'Запрос прайса с сайта hloptorg.kz', full: true },
+    call:  { title: 'Обратный звонок', text: 'Оставьте номер, менеджер перезвонит в рабочее время: Пн–Пт, 9:00–18:00.', subject: 'Обратный звонок с сайта kazstroitex.kz', full: false },
+    price: { title: 'Запросить прайс', text: 'Пришлём прайс и рассчитаем партию с доставкой.', subject: 'Запрос прайса с сайта kazstroitex.kz', full: true },
   };
   const field = (name, label, attrs = '') =>
     `<label class="block"><span class="text-[12px] font-semibold text-ink/70">${label}</span><input name="${name}" ${attrs} class="field mt-1.5"></label>`;
