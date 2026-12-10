@@ -56,13 +56,28 @@ tailwind.config = { theme: { extend: {
   @media (min-width: 2200px) { body { zoom: 1.7; } }
   @media (min-width: 2800px) { body { zoom: 2.1; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none!important; animation:none!important; } }
+  /* слайдер первого экрана */
+  .hero-bg { position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease; }
+  .hero-bg.is-active { opacity:1; }
+  .hero-bg img { transform:scale(1.06); transition:transform 7s ease-out; }
+  .hero-bg.is-active img { transform:scale(1); }
+  .hero-slide { grid-area:1/1; opacity:0; visibility:hidden; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease, visibility 0s .7s; }
+  .hero-slide.is-active { opacity:1; visibility:visible; transform:none; transition-delay:.25s,.25s,0s; }
+  .hero-dot { position:relative; height:24px; width:40px; cursor:pointer; overflow:hidden; border-radius:4px; background:rgba(255,255,255,.3); padding:10px 0; background-clip:content-box; }
+  .hero-dot span { position:absolute; left:0; top:10px; height:4px; width:0; border-radius:4px; background:#fff; }
+  .hero-dot.is-active span { width:100%; }
+  .hero-dots-play .hero-dot.is-active span { animation:heroProgress var(--hero-delay,6s) linear forwards; }
+  @keyframes heroProgress { from { width:0; } to { width:100%; } }
+  @media (prefers-reduced-motion: reduce) { .hero-bg, .hero-bg img, .hero-slide { transition:none; } .hero-bg img { transform:none; } }
 </style>
 </head>
 <body class="font-sans text-ink bg-sand">
 
 <!-- HERO -->
 <section class="relative flex min-h-screen flex-col overflow-hidden bg-[#0c1f1a] text-white">
-  <video src="img/hero.mp4?v=2" poster="img/hero-poster.webp?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true" class="hero-media absolute inset-0 h-full w-full object-cover object-[60%_center]"></video>
+  <div data-slide-bg class="hero-bg is-active" aria-hidden="true"><video src="img/hero.mp4?v=2" poster="img/hero-poster.webp?v=2" autoplay muted loop playsinline preload="auto" class="hero-media h-full w-full object-cover object-[60%_center]"></video></div>
+  <div data-slide-bg class="hero-bg" aria-hidden="true"><img src="img/factory.webp?v=5" alt="" class="hero-media h-full w-full object-cover"></div>
+  <div data-slide-bg class="hero-bg" aria-hidden="true"><img src="img/hero-hotel.webp?v=1" alt="" class="hero-media h-full w-full object-cover object-[65%_center]"></div>
   <div class="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(12,31,26,.92)_0%,rgba(12,31,26,.75)_32%,rgba(12,31,26,.15)_65%,rgba(12,31,26,0)_100%)] md:block"></div>
   <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,31,26,.55)_0%,rgba(12,31,26,.75)_55%,rgba(12,31,26,.9)_100%)] md:hidden"></div>
   <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/45 to-transparent"></div>
@@ -113,24 +128,54 @@ tailwind.config = { theme: { extend: {
     </div>
   </header>
 
-  <div class="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center px-6 pb-16 pt-10 lg:px-16 lg:pb-24">
-    <p class="flex items-center gap-3 text-[12px] font-semibold text-white/80"><span class="h-px w-7 bg-white/60"></span>От хлопкового волокна до готового изделия</p>
-    <h1 class="mt-5 max-w-[560px] text-[34px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">Текстиль, созданный с заботой о качестве жизни</h1>
-    <p class="mt-6 max-w-[400px] text-[15px] leading-relaxed text-white/90">Собственное производство. Натуральные материалы. Комплексные текстильные решения.</p>
-    <ul class="mt-5 flex flex-wrap gap-2 text-[12px] font-semibold">
-      <li class="rounded-full bg-leaf/80 px-3 py-1.5">Производство</li>
-      <li class="rounded-full bg-white/15 px-3 py-1.5">Оптовые поставки</li>
-      <li class="rounded-full bg-white/15 px-3 py-1.5">Индивидуальные заказы</li>
-    </ul>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="catalog/" class="link-arrow inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 text-[13px] font-bold hover:bg-[#13836a] transition-colors">
-        Частным покупателям <i data-lucide="arrow-right" class="h-4 w-4"></i>
-      </a>
-      <a href="partneram/" class="link-arrow inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 text-[13px] font-bold hover:bg-white/10 transition-colors">
-        Организациям <i data-lucide="arrow-right" class="h-4 w-4"></i>
-      </a>
+  <div class="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center px-6 pb-10 pt-10 lg:px-16 lg:pb-14">
+    <div data-slider class="grid" role="region" aria-roledescription="карусель" aria-label="Главные предложения">
+      <div data-slide class="hero-slide is-active" role="group" aria-roledescription="слайд" aria-label="1 из 3">
+      <p class="flex items-center gap-3 text-[12px] font-semibold text-white/80"><span class="h-px w-7 bg-white/60"></span>От хлопкового волокна до готового изделия</p>
+      <h1 class="mt-5 max-w-[560px] text-[34px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">Текстиль, созданный с заботой о качестве жизни</h1>
+      <p class="mt-6 max-w-[400px] text-[15px] leading-relaxed text-white/90">Собственное производство. Натуральные материалы. Комплексные текстильные решения.</p>
+      <ul class="mt-5 flex flex-wrap gap-2 text-[12px] font-semibold">
+        <li class="rounded-full bg-leaf/80 px-3 py-1.5">Производство</li>
+        <li class="rounded-full bg-white/15 px-3 py-1.5">Оптовые поставки</li>
+        <li class="rounded-full bg-white/15 px-3 py-1.5">Индивидуальные заказы</li>
+      </ul>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="catalog/" class="link-arrow inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 text-[13px] font-bold hover:bg-[#13836a] transition-colors">
+          Частным покупателям <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+        <a href="partneram/" class="link-arrow inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 text-[13px] font-bold hover:bg-white/10 transition-colors">
+          Организациям <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+      </div>
+      </div>
+      <div data-slide class="hero-slide" role="group" aria-roledescription="слайд" aria-label="2 из 3">
+        <p class="flex items-center gap-3 text-[12px] font-semibold text-white/80"><span class="h-px w-7 bg-white/60"></span>Собственное производство</p>
+        <h2 class="mt-5 max-w-[560px] text-[34px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">От хлопкового волокна до готового изделия</h2>
+        <p class="mt-6 max-w-[420px] text-[15px] leading-relaxed text-white/90">Хлопок растёт на наших полях на юге Казахстана, шьём в своём цехе в Алматы на японском оборудовании.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="proizvodstvo/" class="link-arrow inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 text-[13px] font-bold hover:bg-[#13836a] transition-colors">О производстве <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <a href="catalog/" class="link-arrow inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 text-[13px] font-bold hover:bg-white/10 transition-colors">Каталог <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        </div>
+      </div>
+      <div data-slide class="hero-slide" role="group" aria-roledescription="слайд" aria-label="3 из 3">
+        <p class="flex items-center gap-3 text-[12px] font-semibold text-white/80"><span class="h-px w-7 bg-white/60"></span>Для бизнеса и учреждений</p>
+        <h2 class="mt-5 max-w-[560px] text-[34px] font-bold leading-[1.1] tracking-tight sm:text-[48px]">Текстильные решения для жизни и бизнеса</h2>
+        <p class="mt-6 max-w-[420px] text-[15px] leading-relaxed text-white/90">Оснащаем гостиницы, больницы и детские сады. Работаем по договору, расчёт по безналу.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="partneram/#zayavka" data-popup="offer" class="link-arrow inline-flex items-center gap-2 rounded-full bg-leaf px-6 py-3.5 text-[13px] font-bold hover:bg-[#13836a] transition-colors">Получить предложение <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+          <a href="partneram/" class="link-arrow inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 text-[13px] font-bold hover:bg-white/10 transition-colors">Решения для бизнеса <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        </div>
+      </div>
     </div>
-    <p class="mt-10 text-[11px] uppercase tracking-[.18em] text-white/60">KAZSTROITEX Industrial Group · Kazakhstan</p>
+    <div class="mt-10 flex items-center gap-4 lg:mt-14">
+      <button type="button" data-prev class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors" aria-label="Предыдущий слайд"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>
+      <div class="flex gap-2">
+        <button type="button" data-dot class="hero-dot" aria-label="Слайд 1"><span></span></button>
+        <button type="button" data-dot class="hero-dot" aria-label="Слайд 2"><span></span></button>
+        <button type="button" data-dot class="hero-dot" aria-label="Слайд 3"><span></span></button>
+      </div>
+      <button type="button" data-next class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/30 hover:bg-white/10 transition-colors" aria-label="Следующий слайд"><i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+    </div>
   </div>
 </section>
 
@@ -384,7 +429,7 @@ try { const n = Object.values(JSON.parse(localStorage.getItem('kht-cart')) || {}
     .from(hero.querySelectorAll('h1 ~ *'), { y: 24, opacity: 0, stagger: 0.12 }, 0.55);
 
   // HERO: лёгкий параллакс фото
-  gsap.to(hero.querySelector('.hero-media'), { yPercent: 8, ease: 'none',
+  gsap.to(hero.querySelectorAll('.hero-media'), { yPercent: 8, ease: 'none',
     scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
 
   // секции: текст, списки, карточки, форма — всплывают снизу по очереди
@@ -421,6 +466,41 @@ try { const n = Object.values(JSON.parse(localStorage.getItem('kht-cart')) || {}
   gsap.to('#about button', { scale: 1.08, repeat: -1, yoyo: true, duration: 1.2, ease: 'sine.inOut' });
   // тонкие дуги в баннере медленно плывут
   gsap.to('section.bg-pine-700 span.rounded-\\[50\\%\\]', { rotate: -4, x: -30, repeat: -1, yoyo: true, duration: 8, ease: 'sine.inOut', stagger: 1.5 });
+})();
+</script>
+<script>
+// Слайдер первого экрана: автопрокрутка 6 с, пауза при наведении/фокусе и в скрытой вкладке, свайп на телефоне.
+// При «уменьшить движение» автопрокрутки нет — слайды листаются только кнопками.
+(() => {
+  const hero = document.querySelector('[data-slider]'); if (!hero) return;
+  const slides = [...hero.querySelectorAll('[data-slide]')], bgs = [...document.querySelectorAll('[data-slide-bg]')];
+  const dots = [...document.querySelectorAll('[data-dot]')], box = dots[0].parentElement;
+  const DELAY = 6000, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, timer = null, hold = false;
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.inert = k !== i; });
+    bgs.forEach((b, k) => b.classList.toggle('is-active', k === i));
+    dots.forEach((d, k) => { d.classList.toggle('is-active', k === i); d.setAttribute('aria-current', k === i); const sp = d.firstElementChild; sp.style.animation = 'none'; sp.offsetWidth; sp.style.animation = ''; });
+    plan();
+  }
+  function plan() {
+    clearTimeout(timer); box.classList.toggle('hero-dots-play', auto && !hold);
+    if (auto && !hold) timer = setTimeout(() => go(i + 1), DELAY);
+  }
+  const pause = v => { hold = v; if (v) { clearTimeout(timer); box.classList.remove('hero-dots-play'); dots[i].firstElementChild.style.width = '100%'; } else { dots[i].firstElementChild.style.width = ''; go(i); } };
+  box.style.setProperty('--hero-delay', DELAY + 'ms');
+  dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+  document.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
+  document.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
+  const area = hero.closest('section');
+  if (matchMedia('(hover: hover)').matches) { area.addEventListener('mouseenter', () => pause(true)); area.addEventListener('mouseleave', () => pause(false)); }
+  area.addEventListener('focusin', () => pause(true)); area.addEventListener('focusout', e => { if (!area.contains(e.relatedTarget)) pause(false); });
+  document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : plan());
+  let x0 = null;
+  area.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  area.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  go(0);
 })();
 </script>
 </body>
