@@ -128,7 +128,7 @@ tailwind.config = { theme: { extend: {
 </section>
 
 <!-- ПРОДУКЦИЯ -->
-<section id="catalog" class="bg-sand">
+<section id="catalog" data-bg="#efe6d6" style="background-color:#efe6d6">
   <div class="mx-auto grid max-w-[1200px] gap-8 px-6 py-8 lg:grid-cols-[300px_1fr] lg:gap-10 lg:px-12">
     <div class="pt-2">
       <p class="flex items-center gap-3 text-[12px] font-semibold text-leaf"><span class="h-px w-7 bg-leaf"></span>Наша продукция</p>
@@ -167,7 +167,7 @@ tailwind.config = { theme: { extend: {
 </section>
 
 <!-- О КОМПАНИИ -->
-<section id="about" class="bg-sand-200/60">
+<section id="about" data-bg="#dcebe3" style="background-color:#dcebe3">
   <div class="grid lg:grid-cols-[51.5%_1fr]">
     <div class="relative min-h-[260px] overflow-hidden">
       <img src="img/factory.webp?v=5" alt="Цех KAZSTROITEX" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
@@ -192,7 +192,7 @@ tailwind.config = { theme: { extend: {
 </section>
 
 <!-- ПРЕИМУЩЕСТВА -->
-<section id="advantages" class="relative overflow-hidden bg-sand">
+<section id="advantages" data-bg="#ffffff" style="background-color:#ffffff" class="relative overflow-hidden">
   <img src="img/cotton.webp?v=5" alt="" aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 hidden h-full w-[300px] object-cover object-left xl:block [mask-image:linear-gradient(90deg,transparent,#000_30%),linear-gradient(180deg,transparent,#000_22%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
   <div class="relative mx-auto grid max-w-[1200px] gap-10 px-6 py-10 lg:grid-cols-[300px_1fr] lg:px-12">
     <div>
@@ -228,7 +228,7 @@ tailwind.config = { theme: { extend: {
 </section>
 
 <!-- ПОЛНЫЙ ЦИКЛ -->
-<section id="cycle" class="bg-sand-200/60">
+<section id="cycle" data-bg="#f8f2e3" style="background-color:#f8f2e3">
   <div class="mx-auto max-w-[1200px] px-6 py-12 lg:px-12">
     <p class="flex items-center gap-3 text-[12px] font-semibold text-leaf"><span class="h-px w-7 bg-leaf"></span>Полный цикл</p>
     <h2 class="mt-4 max-w-[520px] text-[26px] font-bold leading-[1.18] tracking-tight">От своего поля до поставки заказчику</h2>
@@ -265,7 +265,7 @@ tailwind.config = { theme: { extend: {
 </section>
 
 <!-- КОНТАКТЫ -->
-<section id="contacts" class="relative overflow-hidden bg-sand">
+<section id="contacts" data-bg="#eadcc3" style="background-color:#eadcc3" class="relative overflow-hidden">
   <img src="img/city.webp?v=5" alt="" aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 hidden h-full w-[250px] object-cover object-left lg:block [mask-image:linear-gradient(90deg,#000_70%,transparent),linear-gradient(180deg,transparent,#000_18%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
   <div class="relative mx-auto grid max-w-[1200px] gap-8 px-6 py-10 lg:grid-cols-[1fr_430px] lg:pl-[280px] lg:pr-12">
     <div>
@@ -366,6 +366,14 @@ try { const n = Object.values(JSON.parse(localStorage.getItem('kht-cart')) || {}
     start: 'top 88%', once: true,
     onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, ease, stagger: 0.08, overwrite: true }),
   });
+
+  // фон страницы плавно меняет цвет при переходе к следующему разделу (бриф: бежевый → изумрудный → белый → кремовый → песочный);
+  // без анимации (reduced motion) секции остаются со своими цветами из style
+  const tinted = [...document.querySelectorAll('[data-bg]')];
+  tinted.forEach(s => { s.style.backgroundColor = 'transparent'; });
+  document.body.style.backgroundColor = tinted[0].dataset.bg;
+  tinted.forEach(s => ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%',
+    onToggle: st => st.isActive && gsap.to(document.body, { backgroundColor: s.dataset.bg, duration: 0.9, ease: 'power1.out', overwrite: true }) }));
 
   // фото секций: медленный параллакс внутри рамки
   ['#about img[src*="factory"]', 'img[src*="towels-wide"]'].forEach(q => {
