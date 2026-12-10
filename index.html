@@ -470,14 +470,14 @@ try { const n = Object.values(JSON.parse(localStorage.getItem('kht-cart')) || {}
 })();
 </script>
 <script>
-// Слайдер первого экрана: автопрокрутка 6 с, пауза при наведении/фокусе и в скрытой вкладке, свайп на телефоне.
+// Слайдер первого экрана: автопрокрутка 6 с без остановки (по просьбе клиента), пауза только в скрытой вкладке, свайп на телефоне.
 // При «уменьшить движение» автопрокрутки нет — слайды листаются только кнопками.
 (() => {
   const hero = document.querySelector('[data-slider]'); if (!hero) return;
   const slides = [...hero.querySelectorAll('[data-slide]')], bgs = [...document.querySelectorAll('[data-slide-bg]')];
   const dots = [...document.querySelectorAll('[data-dot]')], box = dots[0].parentElement;
   const DELAY = 6000, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, timer = null, hold = false;
+  let i = 0, timer = null;
   function go(n) {
     i = (n + slides.length) % slides.length;
     slides.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.inert = k !== i; });
@@ -486,17 +486,14 @@ try { const n = Object.values(JSON.parse(localStorage.getItem('kht-cart')) || {}
     plan();
   }
   function plan() {
-    clearTimeout(timer); box.classList.toggle('hero-dots-play', auto && !hold);
-    if (auto && !hold) timer = setTimeout(() => go(i + 1), DELAY);
+    clearTimeout(timer); box.classList.toggle('hero-dots-play', auto);
+    if (auto) timer = setTimeout(() => go(i + 1), DELAY);
   }
-  const pause = v => { hold = v; if (v) { clearTimeout(timer); box.classList.remove('hero-dots-play'); dots[i].firstElementChild.style.width = '100%'; } else { dots[i].firstElementChild.style.width = ''; go(i); } };
   box.style.setProperty('--hero-delay', DELAY + 'ms');
   dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
   document.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
   document.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
   const area = hero.closest('section');
-  if (matchMedia('(hover: hover)').matches) { area.addEventListener('mouseenter', () => pause(true)); area.addEventListener('mouseleave', () => pause(false)); }
-  area.addEventListener('focusin', () => pause(true)); area.addEventListener('focusout', e => { if (!area.contains(e.relatedTarget)) pause(false); });
   document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : plan());
   let x0 = null;
   area.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
