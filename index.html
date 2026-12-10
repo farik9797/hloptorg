@@ -227,6 +227,37 @@ tailwind.config = { theme: { extend: {
   </div>
 </section>
 
+<!-- ПОЛНЫЙ ЦИКЛ -->
+<section id="cycle" class="bg-sand-200/60">
+  <div class="mx-auto max-w-[1200px] px-6 py-12 lg:px-12">
+    <p class="flex items-center gap-3 text-[12px] font-semibold text-leaf"><span class="h-px w-7 bg-leaf"></span>Полный цикл</p>
+    <h2 class="mt-4 max-w-[520px] text-[26px] font-bold leading-[1.18] tracking-tight">От своего поля до готового одеяла</h2>
+    <ol class="mt-8 grid gap-5 md:grid-cols-3 md:gap-11">
+      <li class="relative flex flex-col rounded-2xl bg-white">
+        <div class="aspect-[4/3] overflow-hidden rounded-t-2xl"><img src="img/cotton.webp?v=5" alt="Хлопок" class="h-full w-full object-cover" loading="lazy"></div>
+        <div class="p-6"><span class="text-[13px] font-bold text-leaf">01</span>
+          <h3 class="mt-2 text-[18px] font-bold">Сырьё</h3>
+          <p class="mt-2 text-[13px] leading-relaxed text-ink/75">Хлопок растёт на наших полях на юге Казахстана. Качество ткани начинаем контролировать с волокна.</p></div>
+        <span class="absolute -right-[22px] top-[38%] z-10 hidden h-9 w-9 items-center justify-center rounded-full bg-sand text-leaf md:flex" aria-hidden="true"><i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+      </li>
+      <li class="relative flex flex-col rounded-2xl bg-white">
+        <div class="aspect-[4/3] overflow-hidden rounded-t-2xl"><img src="img/factory.webp?v=5" alt="Цех KAZSTROITEX в Алматы" class="h-full w-full object-cover" loading="lazy"></div>
+        <div class="p-6"><span class="text-[13px] font-bold text-leaf">02</span>
+          <h3 class="mt-2 text-[18px] font-bold">Производство</h3>
+          <p class="mt-2 text-[13px] leading-relaxed text-ink/75">Цех в Алматы площадью 600 м², оборудование из Японии. Шьём партии любого объёма.</p></div>
+        <span class="absolute -right-[22px] top-[38%] z-10 hidden h-9 w-9 items-center justify-center rounded-full bg-sand text-leaf md:flex" aria-hidden="true"><i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+      </li>
+      <li class="relative flex flex-col rounded-2xl bg-white">
+        <div class="aspect-[4/3] overflow-hidden rounded-t-2xl"><img src="img/cat-bedding.webp?v=5" alt="Постельное бельё KAZSTROITEX" class="h-full w-full object-cover" loading="lazy"></div>
+        <div class="p-6"><span class="text-[13px] font-bold text-leaf">03</span>
+          <h3 class="mt-2 text-[18px] font-bold">Готовая продукция</h3>
+          <p class="mt-2 text-[13px] leading-relaxed text-ink/75">Бельё, одеяла, подушки, матрасы и полотенца для гостиниц, больниц, детских садов и дома.</p></div>
+        
+      </li>
+    </ol>
+  </div>
+</section>
+
 <!-- КОНТАКТЫ -->
 <section id="contacts" class="relative overflow-hidden bg-sand">
   <img src="img/city.webp?v=5" alt="" aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 hidden h-full w-[250px] object-cover object-left lg:block [mask-image:linear-gradient(90deg,#000_70%,transparent),linear-gradient(180deg,transparent,#000_18%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
@@ -321,7 +352,7 @@ try { const n = Object.values(JSON.parse(localStorage.getItem('kht-cart')) || {}
     scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
 
   // секции: текст, списки, карточки, форма — всплывают снизу по очереди
-  const sel = 'section:not(:first-of-type) :is(h2, h2 ~ p, p.flex, a.link-arrow, ul > li, .cat-card, form)';
+  const sel = 'section:not(:first-of-type) :is(h2, h2 ~ p, p.flex, a.link-arrow, ul > li, ol > li, .cat-card, form)';
   const items = [...document.querySelectorAll(sel)]
     .filter((el, _, all) => !all.some(o => o !== el && o.contains(el)));
   gsap.set(items, { opacity: 0, y: 32 });
@@ -331,13 +362,13 @@ try { const n = Object.values(JSON.parse(localStorage.getItem('kht-cart')) || {}
   });
 
   // фото секций: медленный параллакс внутри рамки
-  ['img[src*="factory"]', 'img[src*="towels-wide"]'].forEach(q => {
+  ['#about img[src*="factory"]', 'img[src*="towels-wide"]'].forEach(q => {
     const img = document.querySelector(q);
     gsap.fromTo(img, { scale: 1.12, yPercent: -5 }, { yPercent: 5, ease: 'none',
       scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   // декор: хлопок и город выезжают сбоку
-  [['img[src*="cotton"]', 60], ['img[src*="city"]', -60]].forEach(([q, x]) => {
+  [['#advantages img[src*="cotton"]', 60], ['img[src*="city"]', -60]].forEach(([q, x]) => {
     const img = document.querySelector(q);
     gsap.from(img, { x, opacity: 0, duration: 1.4, ease,
       scrollTrigger: { trigger: img.parentElement, start: 'top 80%', once: true } });
