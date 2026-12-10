@@ -82,7 +82,7 @@ def header(root, active=''):
     return f'''<header class="relative z-30 bg-pine-900 text-white">
   <div class="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-4 lg:gap-5 lg:px-12">
     <a href="{root}" class="flex shrink-0 items-center gap-2.5" aria-label="KAZSTROITEX — на главную">
-      <img src="{root}img/logo-light.png?v=1" alt="KazStroiTex — KAZSTROITEX INDUSTRIAL GROUP" width="841" height="240" class="h-10 w-auto">
+      <img src="{root}img/logo-light.png?v=2" alt="KazStroiTex — KAZSTROITEX INDUSTRIAL GROUP" width="841" height="240" class="h-10 w-auto">
     </a>
     <nav class="ml-2 hidden items-center gap-5 whitespace-nowrap text-[13px] font-semibold xl:flex">{links}</nav>
     {search_box(root)}
@@ -112,7 +112,7 @@ def footer(root):
   <div class="mx-auto max-w-[1200px] px-6 lg:px-10">
     <div class="flex flex-wrap items-center gap-x-10 gap-y-6 py-7 xl:flex-nowrap">
       <a href="{root}" class="flex items-center gap-2.5" aria-label="KAZSTROITEX — на главную">
-        <img src="{root}img/logo-light.png?v=1" alt="KazStroiTex — KAZSTROITEX INDUSTRIAL GROUP" width="841" height="240" class="h-10 w-auto">
+        <img src="{root}img/logo-light.png?v=2" alt="KazStroiTex — KAZSTROITEX INDUSTRIAL GROUP" width="841" height="240" class="h-10 w-auto">
       </a>
       <nav class="flex flex-wrap gap-6 text-[12px] font-semibold xl:ml-8">{links}</nav>
       <div class="xl:ml-auto text-[12px] xl:text-right xl:whitespace-nowrap">
